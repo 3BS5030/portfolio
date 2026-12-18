@@ -2174,6 +2174,99 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
   backdrop-filter: blur(10px);
 }
 .photo-card > * { position: relative; z-index: 1; }
+/* ==========================================================================
+   Certificate gallery
+   ========================================================================== */
+.cert-groups { display: grid; gap: clamp(26px, 3.2vw, 40px); margin: 4px 0 28px; }
+.cert-group-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 15px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.cert-group-head .mono-label { color: var(--accent-bright); }
+.cert-group-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.cert-group-head .cert-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.cert-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+.cert-shot {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: border-color .25s ease;
+}
+.cert-shot:hover { border-color: var(--accent-line); }
+.cert-shot-frame {
+  padding: 10px;
+  background: #0a0e13;
+  border-bottom: 1px solid var(--line);
+}
+.cert-shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+}
+.cert-shot figcaption { padding: 15px 18px 17px; }
+.cert-shot figcaption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+}
+.cert-shot figcaption span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.cert-verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease;
+}
+.cert-verify:hover { border-color: currentColor; }
+.cert-verify .icon { width: 11px; height: 11px; }
+@media (max-width: 860px) {
+  .cert-shots { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+
 .photo-card img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .photo-card figcaption { font-size: 0.8rem; line-height: 1.6; color: var(--muted); }
 .photo-card figcaption strong {
@@ -2202,6 +2295,8 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
 
 /* ---------- refocus pass ---------- */
 .about-photo { margin: 26px 0 0; max-width: 340px; }
+.about-photo--side { margin: 0 0 0 auto; max-width: 100%; }
+.about-copy > p.mono-label { margin-bottom: 16px; color: var(--accent-bright); }
 .about-photo img {
   display: block;
   width: 100%;
@@ -2222,8 +2317,12 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
 @media (max-width: 1060px) {
   .p-siem, .p-attendance { grid-column: span 12; }
 }
+@media (max-width: 1060px) {
+  .about-photo--side { margin: 26px 0 0; max-width: 420px; }
+}
 @media (max-width: 560px) {
   .about-photo { max-width: none; }
+  .about-photo--side { max-width: 100%; }
 }
 
 /* ---------- security visuals ---------- */
@@ -2402,9 +2501,9 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
       <a class="nav-link is-active" href="#home" aria-current="location">Home</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#certifications">Certifications</a>
       <a class="nav-link" href="#skills">Skills</a>
       <a class="nav-link" href="#experience">Experience</a>
-      <a class="nav-link" href="#certifications">Certifications</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
 
@@ -2424,9 +2523,9 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
     <a class="m-link is-active" href="#home">Home <span class="m-num">00</span></a>
     <a class="m-link" href="#about">About <span class="m-num">01</span></a>
     <a class="m-link" href="#projects">Projects <span class="m-num">02</span></a>
-    <a class="m-link" href="#skills">Skills <span class="m-num">03</span></a>
-    <a class="m-link" href="#experience">Experience <span class="m-num">04</span></a>
-    <a class="m-link" href="#certifications">Certifications <span class="m-num">05</span></a>
+    <a class="m-link" href="#certifications">Certifications <span class="m-num">03</span></a>
+    <a class="m-link" href="#skills">Skills <span class="m-num">04</span></a>
+    <a class="m-link" href="#experience">Experience <span class="m-num">05</span></a>
     <a class="m-link" href="#contact">Contact <span class="m-num">06</span></a>
     <a class="btn btn-primary btn-block" href="Abdelrahman_Ali_Abas_CV.pdf" download="Abdelrahman_Ali_Abas_CV.pdf" type="application/pdf">
       Download CV <svg class="icon icon-dl" aria-hidden="true"><use href="#i-download"/></svg>
@@ -2545,65 +2644,15 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
 
       <div class="about-grid">
         <div class="about-copy">
-          <p class="lead" data-reveal>Computer science graduate from Helwan University, 2026 — GPA 3.43, Excellent with Honors.</p>
-          <p data-reveal style="--reveal-delay: 60ms">Currently in the NTI SecOps track: threat hunting, incident response, FortiSIEM and FortiAnalyzer.</p>
-          <figure class="about-photo" data-reveal style="--reveal-delay: 110ms">
-            <img src="assets/about.jpg" width="640" height="800" alt="Abdelrahman Ali Abas in Cairo" loading="lazy" decoding="async">
-          </figure>
+          <p class="mono-label" data-reveal>Professional summary</p>
+          <p class="lead" data-reveal style="--reveal-delay: 40ms">Computer science graduate from Helwan University, 2026 — GPA 3.43/4.00, Excellent with Honors. Graduation project graded A+: AI-Powered Phishing URL Detection.</p>
+          <p data-reveal style="--reveal-delay: 80ms">Focus: SOC operations, alert triage, threat hunting and incident response. Currently in the NTI SecOps track (Oct 2026 to present) and teaching React at Netpoint.</p>
+          <p data-reveal style="--reveal-delay: 120ms">Based in Cairo, Egypt. Arabic native, English intermediate, French basic.</p>
         </div>
 
-        <aside class="facts-stack" aria-label="Quick facts and current focus">
-          <div class="fact-card spotlight" data-reveal>
-            <h3 class="mono-label">At a Glance</h3>
-            <dl>
-              <div class="fact-row">
-                <dt>Based in</dt>
-                <dd>Cairo, Egypt</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Education</dt>
-                <dd>B.Sc. Computer Science &amp; AI — Helwan University</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Standing</dt>
-                <dd>GPA 3.43 / 4.00 · Excellent with Honors</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Graduation project</dt>
-                <dd>A+ — AI-Powered Phishing URL Detection</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Focus</dt>
-                <dd>SOC Operations · Threat Hunting · Incident Response</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Languages</dt>
-                <dd>Arabic (Native) · English (Intermediate) · French (Basic)</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="now-card" data-reveal style="--reveal-delay: 90ms">
-            <div class="now-head">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span class="mono-label">Currently</span>
-            </div>
-            <ul class="now-list">
-              <li>
-                <strong>NTI SecOps Track</strong>
-                <span>Threat Hunting &amp; Incident Response · Oct 2026 – Present</span>
-              </li>
-              <li>
-                <strong>Netpoint</strong>
-                <span>Front-End React.js Instructor · ongoing</span>
-              </li>
-              <li>
-                <strong>Hack The Box Academy</strong>
-                <span>Defensive Security Learning Path · in progress</span>
-              </li>
-            </ul>
-          </div>
-        </aside>
+        <figure class="about-photo about-photo--side" data-reveal style="--reveal-delay: 60ms">
+          <img src="assets/about.jpg" width="640" height="800" alt="Abdelrahman Ali Abas in Cairo" loading="lazy" decoding="async">
+        </figure>
       </div>
     </div>
   </section>
@@ -2947,11 +2996,277 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
     </div>
   </section>
 
+  <!-- ================= EDUCATION & CERTIFICATIONS ================= -->
+  <section class="section" id="certifications" aria-labelledby="certifications-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="section-kicker"><b>03</b> Certifications</p>
+        <h2 class="section-title" id="certifications-title">Education and <span class="grad">certificates.</span></h2>
+      </header>
+
+      <div class="edu-card spotlight" data-reveal>
+        <span class="edu-icon"><svg class="icon" aria-hidden="true"><use href="#i-graduation"/></svg></span>
+        <div class="edu-body">
+          <span class="mono-label">Education</span>
+          <h3>B.Sc. in Computer Science and Artificial Intelligence</h3>
+          <p class="edu-meta"><span>Helwan University</span> · IT Department · Oct 2022 – Jun 2026</p>
+        </div>
+        <div class="edu-stats" aria-label="Academic achievements">
+          <div class="edu-stat highlight">
+            <strong>3.43 / 4.00</strong>
+            <span>GPA</span>
+          </div>
+          <div class="edu-stat">
+            <strong>Excellent with Honors</strong>
+            <span>Academic standing</span>
+          </div>
+          <div class="edu-stat">
+            <strong>A+</strong>
+            <span>Graduation project grade</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="photo-card spotlight" data-reveal>
+        <img src="assets/education.jpg" width="630" height="788" alt="Abdelrahman holding his graduation award at Helwan University" loading="lazy" decoding="async">
+        <figcaption>
+          <strong>Graduation, Helwan University</strong>
+          <span>June 2026 · award presented at the Faculty of Computers and Artificial Intelligence</span>
+        </figcaption>
+      </figure>
+
+      <div class="cert-groups">
+        <div class="cert-group" data-reveal>
+          <div class="cert-group-head">
+            <p class="mono-label">01 &middot; SOC training</p>
+            <h3>The security certificates first</h3>
+            <span class="cert-count" aria-hidden="true">02</span>
+          </div>
+          <div class="cert-shots">
+            <figure class="cert-shot spotlight">
+              <div class="cert-shot-frame">
+                <img src="assets/certs/aegistra-soc.jpg" width="1100" height="880" alt="Aegistra certificate of completion for the SOC Internship Program, September to November 2026" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>Aegistra — SOC Internship Program</strong>
+                <span>Sep – Nov 2026 · 2.5 months · SOC operations, triage, phishing and malware analysis, network and memory forensics, SIEM and log analysis</span>
+              </figcaption>
+            </figure>
+            <figure class="cert-shot spotlight" style="--reveal-delay: 70ms">
+              <div class="cert-shot-frame">
+                <img src="assets/certs/cyberdefenders-soc1.jpg" width="1094" height="418" alt="CyberDefenders SOC Analyst Tier 1 track completed, 24 labs and 179 questions" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>CyberDefenders — SOC Analyst Tier 1</strong>
+                <span>Track completed · 24 labs · 179 questions</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="cert-group" data-reveal>
+          <div class="cert-group-head">
+            <p class="mono-label">02 &middot; Courses</p>
+            <h3>Bootcamps and systems courses</h3>
+            <span class="cert-count" aria-hidden="true">03</span>
+          </div>
+          <div class="cert-shots">
+            <figure class="cert-shot spotlight">
+              <div class="cert-shot-frame">
+                <img src="assets/certs/huma-pentest.jpg" width="1100" height="777" alt="HUMA VOLVE certificate of achievement for the Penetration Testing Bootcamp, completed 22 September 2026" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>HUMA VOLVE — Penetration Testing Bootcamp</strong>
+                <span>Completed 22 Sep 2026 · one-week program</span>
+              </figcaption>
+            </figure>
+            <figure class="cert-shot spotlight" style="--reveal-delay: 70ms">
+              <div class="cert-shot-frame">
+                <img src="assets/certs/netriders-ecir.jpg" width="731" height="641" alt="Netriders Academy certificate of completion for the eCIR Prep course, issued 7 May 2026" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>Netriders Academy — eCIR Prep</strong>
+                <span>Issued 7 May 2026 · incident handling and response process</span>
+              </figcaption>
+            </figure>
+            <figure class="cert-shot spotlight">
+              <div class="cert-shot-frame">
+                <img src="assets/certs/redhat-rh124.jpg" width="1100" height="867" alt="Red Hat certificate of attendance for System Administration I RH124, 40 credit hours, 21 November 2026" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>Red Hat — System Administration I (RH124)</strong>
+                <span>21 Nov 2026 · 40 credit hours · Linux administration</span>
+                <a class="cert-verify" href="https://www.credly.com/badges/ce805a43-9930-476e-8e2b-7c18d8f0d72b" target="_blank" rel="noopener noreferrer">Verify on Credly <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="cert-group" data-reveal>
+          <div class="cert-group-head">
+            <p class="mono-label">03 &middot; Work</p>
+            <h3>Experience certificates and awards</h3>
+            <span class="cert-count" aria-hidden="true">03</span>
+          </div>
+          <div class="cert-shots">
+            <figure class="cert-shot spotlight">
+              <div class="cert-shot-frame">
+                <img src="assets/certs/toq-experience.jpg" width="1100" height="757" alt="TOQ Information Technology certificate of experience for one year of service as a React Developer" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>TOQ IT — Certificate of Experience</strong>
+                <span>React Developer · one year of service · Jun 2025 – Jun 2026</span>
+              </figcaption>
+            </figure>
+            <figure class="cert-shot spotlight" style="--reveal-delay: 70ms">
+              <div class="cert-shot-frame">
+                <img src="assets/certs/toq-achiever.jpg" width="1100" height="777" alt="TOQ award certificate naming Abdelrahman Ali as Achiever of August 2025" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>TOQ IT — Achiever of August 2025</strong>
+                <span>Award · August 2025 · presented by the company CEO</span>
+              </figcaption>
+            </figure>
+            <figure class="cert-shot spotlight">
+              <div class="cert-shot-frame">
+                <img src="assets/certs/we-internship.jpg" width="1100" height="800" alt="WE Telecom Egypt certificate for the Summer Internship, 1 to 17 September 2026" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>WE (Telecom Egypt) — Summer Internship</strong>
+                <span>1 – 17 Sep 2026 · BSS, enterprise applications, networking</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-card spotlight" data-reveal>
+          <div class="cert-head">
+            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
+            <h3>Certifications</h3>
+            <span class="cert-count" aria-hidden="true">03</span>
+          </div>
+          <ul class="cert-list">
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>Cisco Certified Network Associate (CCNA)</strong>
+                <span>Netpoint · Jul 2026</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>Cisco CyberOps Associate</strong>
+                <span>Cisco · Nov 2026</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>Introduction to Critical Infrastructure Protection</strong>
+                <span>OPSWAT Academy · Aug 2026</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cert-card spotlight" data-reveal style="--reveal-delay: 70ms">
+          <div class="cert-head">
+            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span>
+            <h3>Fortinet Training</h3>
+            <span class="cert-count" aria-hidden="true">02</span>
+          </div>
+          <ul class="cert-list">
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>FortiSIEM</strong>
+                <span>Fortinet · hands-on in the NTI SecOps track</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>FortiAnalyzer</strong>
+                <span>Fortinet · hands-on in the NTI SecOps track</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cert-card cert-progress spotlight" data-reveal>
+          <div class="cert-head">
+            <span class="cert-head-icon" style="border-color: var(--amber-line); background: var(--amber-soft); color: var(--amber);"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>In Progress</h3>
+            <span class="chip chip-amber" style="margin-left: auto;">Learning</span>
+          </div>
+          <ul class="cert-list">
+            <li class="cert-item">
+              <div class="cert-body">
+                <strong>Hack The Box Academy — Defensive Security Learning Path</strong>
+                <span>Hack The Box Academy</span>
+                <div class="progress" role="progressbar" aria-label="Defensive Security Learning Path completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                  <span></span>
+                </div>
+                <div class="progress-meta">
+                  <span>50% completed</span>
+                  <span>In progress</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cert-card cert-extra spotlight" data-reveal style="--reveal-delay: 70ms">
+          <div class="cert-head">
+            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <h3>Additional Training</h3>
+            <span class="cert-count" aria-hidden="true">05</span>
+          </div>
+          <ul class="extra-list">
+            <li class="extra-item">
+              <div>
+                <strong>Red Teaming, Bug Hunting and Penetration Testing</strong>
+                <span>Hossam Shady · Jun 2026</span>
+              </div>
+            </li>
+            <li class="extra-item">
+              <div>
+                <strong>Effective Threat Investigation</strong>
+                <span>Mostafa Yahia · Sep 2026</span>
+              </div>
+            </li>
+            <li class="extra-item">
+              <div>
+                <strong>Cybersecurity SOC Analyst Diploma</strong>
+                <span>AMIT Learning · Jan 2025</span>
+              </div>
+            </li>
+            <li class="extra-item">
+              <div>
+                <strong>Introduction to Cybersecurity</strong>
+                <span>Cisco Networking Academy</span>
+              </div>
+            </li>
+            <li class="extra-item">
+              <div>
+                <strong>Full-Stack Web Development Diploma (React &amp; Laravel)</strong>
+                <span>Instant · Feb 2025</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= SKILLS ================= -->
   <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <header class="section-head" data-reveal>
-        <p class="section-kicker"><b>03</b> Skills</p>
+        <p class="section-kicker"><b>04</b> Skills</p>
         <h2 class="section-title" id="skills-title">SIEM, hunting, <span class="grad">forensics.</span></h2>
       </header>
 
@@ -3100,7 +3415,7 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
   <section class="section" id="experience" aria-labelledby="experience-title">
     <div class="wrap">
       <header class="section-head" data-reveal>
-        <p class="section-kicker"><b>04</b> Experience</p>
+        <p class="section-kicker"><b>05</b> Experience</p>
         <h2 class="section-title" id="experience-title">Training and <span class="grad">internships.</span></h2>
       </header>
 
@@ -3227,198 +3542,6 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
     </div>
   </section>
 
-  <!-- ================= EDUCATION & CERTIFICATIONS ================= -->
-  <section class="section" id="certifications" aria-labelledby="certifications-title">
-    <div class="wrap">
-      <header class="section-head" data-reveal>
-        <p class="section-kicker"><b>05</b> Certifications</p>
-        <h2 class="section-title" id="certifications-title">Education and <span class="grad">certificates.</span></h2>
-      </header>
-
-      <div class="edu-card spotlight" data-reveal>
-        <span class="edu-icon"><svg class="icon" aria-hidden="true"><use href="#i-graduation"/></svg></span>
-        <div class="edu-body">
-          <span class="mono-label">Education</span>
-          <h3>B.Sc. in Computer Science and Artificial Intelligence</h3>
-          <p class="edu-meta"><span>Helwan University</span> · IT Department · Oct 2022 – Jun 2026</p>
-        </div>
-        <div class="edu-stats" aria-label="Academic achievements">
-          <div class="edu-stat highlight">
-            <strong>3.43 / 4.00</strong>
-            <span>GPA</span>
-          </div>
-          <div class="edu-stat">
-            <strong>Excellent with Honors</strong>
-            <span>Academic standing</span>
-          </div>
-          <div class="edu-stat">
-            <strong>A+</strong>
-            <span>Graduation project grade</span>
-          </div>
-        </div>
-      </div>
-
-      <figure class="photo-card spotlight" data-reveal>
-        <img src="assets/education.jpg" width="630" height="788" alt="Abdelrahman holding his graduation award at Helwan University" loading="lazy" decoding="async">
-        <figcaption>
-          <strong>Graduation, Helwan University</strong>
-          <span>June 2026 · award presented at the Faculty of Computers and Artificial Intelligence</span>
-        </figcaption>
-      </figure>
-
-      <div class="cert-grid">
-        <div class="cert-card spotlight" data-reveal>
-          <div class="cert-head">
-            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
-            <h3>Certifications</h3>
-            <span class="cert-count" aria-hidden="true">04</span>
-          </div>
-          <ul class="cert-list">
-            <li class="cert-item">
-              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div class="cert-body">
-                <strong>Red Hat System Administration I (RH124)</strong>
-                <span>Red Hat · Nov 2026 · 40 training hours</span>
-              </div>
-            </li>
-            <li class="cert-item">
-              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div class="cert-body">
-                <strong>Cisco Certified Network Associate (CCNA)</strong>
-                <span>Netpoint · Jul 2026</span>
-              </div>
-            </li>
-            <li class="cert-item">
-              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div class="cert-body">
-                <strong>Cisco CyberOps Associate</strong>
-                <span>Cisco · Nov 2026</span>
-              </div>
-            </li>
-            <li class="cert-item">
-              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div class="cert-body">
-                <strong>Introduction to Critical Infrastructure Protection</strong>
-                <span>OPSWAT Academy · Aug 2026</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="cert-card spotlight" data-reveal style="--reveal-delay: 70ms">
-          <div class="cert-head">
-            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span>
-            <h3>Fortinet Training</h3>
-            <span class="cert-count" aria-hidden="true">02</span>
-          </div>
-          <ul class="cert-list">
-            <li class="cert-item">
-              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div class="cert-body">
-                <strong>FortiSIEM</strong>
-                <span>Fortinet · hands-on in the NTI SecOps track</span>
-              </div>
-            </li>
-            <li class="cert-item">
-              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div class="cert-body">
-                <strong>FortiAnalyzer</strong>
-                <span>Fortinet · hands-on in the NTI SecOps track</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="cert-card spotlight" data-reveal style="--reveal-delay: 140ms">
-          <div class="cert-head">
-            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
-            <h3>SOC Training &amp; Tracks</h3>
-            <span class="cert-count" aria-hidden="true">02</span>
-          </div>
-          <ul class="cert-list">
-            <li class="cert-item">
-              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div class="cert-body">
-                <strong>SOC Analyst Tier 1 Track</strong>
-                <span>CyberDefenders · 24 labs, 179 questions</span>
-              </div>
-            </li>
-            <li class="cert-item">
-              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div class="cert-body">
-                <strong>eCIR Prep — Incident Handling and Response Process</strong>
-                <span>Netriders Academy · May 2026</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="cert-card cert-progress spotlight" data-reveal>
-          <div class="cert-head">
-            <span class="cert-head-icon" style="border-color: var(--amber-line); background: var(--amber-soft); color: var(--amber);"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
-            <h3>In Progress</h3>
-            <span class="chip chip-amber" style="margin-left: auto;">Learning</span>
-          </div>
-          <ul class="cert-list">
-            <li class="cert-item">
-              <div class="cert-body">
-                <strong>Hack The Box Academy — Defensive Security Learning Path</strong>
-                <span>Hack The Box Academy</span>
-                <div class="progress" role="progressbar" aria-label="Defensive Security Learning Path completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-                  <span></span>
-                </div>
-                <div class="progress-meta">
-                  <span>50% completed</span>
-                  <span>In progress</span>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="cert-card cert-extra spotlight" data-reveal style="--reveal-delay: 70ms">
-          <div class="cert-head">
-            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
-            <h3>Additional Training</h3>
-            <span class="cert-count" aria-hidden="true">05</span>
-          </div>
-          <ul class="extra-list">
-            <li class="extra-item">
-              <div>
-                <strong>Red Teaming, Bug Hunting and Penetration Testing</strong>
-                <span>Hossam Shady · Jun 2026</span>
-              </div>
-            </li>
-            <li class="extra-item">
-              <div>
-                <strong>Effective Threat Investigation</strong>
-                <span>Mostafa Yahia · Sep 2026</span>
-              </div>
-            </li>
-            <li class="extra-item">
-              <div>
-                <strong>Cybersecurity SOC Analyst Diploma</strong>
-                <span>AMIT Learning · Jan 2025</span>
-              </div>
-            </li>
-            <li class="extra-item">
-              <div>
-                <strong>Introduction to Cybersecurity</strong>
-                <span>Cisco Networking Academy</span>
-              </div>
-            </li>
-            <li class="extra-item">
-              <div>
-                <strong>Full-Stack Web Development Diploma (React &amp; Laravel)</strong>
-                <span>Instant · Feb 2025</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= CONTACT ================= -->
   <section class="section section-contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
@@ -3532,7 +3655,7 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
   });
 
   /* ---------- scrollspy, header state, back-to-top ---------- */
-  var sectionIds = ['home', 'about', 'projects', 'skills', 'experience', 'certifications', 'contact'];
+  var sectionIds = ['home', 'about', 'projects', 'certifications', 'skills', 'experience', 'contact'];
   var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link, .mobile-nav a.m-link'));
   var ticking = false;
