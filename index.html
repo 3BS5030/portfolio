@@ -1348,14 +1348,7 @@ em { font-style: normal; }
 .term-line b { color: #9fe8d4; font-weight: 500; }
 .term-out { padding-left: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* attendance layout */
-.p-attendance {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: clamp(24px, 4vw, 48px);
-  align-items: center;
-}
-.p-attendance .project-inner { height: 100%; }
+/* attendance card */
 .scan-frame {
   position: relative;
   z-index: 1;
@@ -2055,7 +2048,6 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
   }
   .link-label { max-width: 120px; text-align: right; white-space: normal; }
 
-  .p-attendance { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .scan-frame { max-width: 440px; }
 
   .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2267,6 +2259,77 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
   .cert-shots { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 
+/* ==========================================================================
+   Project cards: image, title, one-line description, links
+   ========================================================================== */
+.project-card { padding: 0; overflow: hidden; }
+.p-lab { grid-column: span 12; }
+.p-phishing, .p-email, .p-siem, .p-attendance { grid-column: span 6; }
+.p-lab h3 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); }
+.project-inner { padding: clamp(22px, 2.6vw, 30px); }
+.p-media {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  background: #0a0e13;
+  line-height: 0;
+}
+.p-media img { display: block; width: 100%; height: auto; }
+.project-card .project-top { margin-bottom: 16px; }
+.p-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px dashed var(--line);
+}
+.p-actions .project-link {
+  margin-top: 0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.74rem;
+}
+.p-actions .project-link:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+.p-actions .project-link .icon { width: 13px; height: 13px; }
+.p-link-li .icon { width: 13px; height: 13px; }
+.p-attendance { grid-column: span 12; }
+.p-media--trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+.p-shot { position: relative; line-height: 0; overflow: hidden; }
+.p-shot img { display: block; width: 100%; height: auto; }
+.p-shot-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(8, 11, 16, 0.82);
+  color: #cfe3ff;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+@media (max-width: 1060px) {
+  .p-phishing, .p-email, .p-siem, .p-attendance { grid-column: span 12; }
+}
+@media (max-width: 560px) {
+  .project-card { padding: 0; }
+  .project-inner { padding: 20px 18px; }
+}
+@media (max-width: 780px) {
+  .p-media--trio { grid-template-columns: 1fr; }
+}
+
 .photo-card img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .photo-card figcaption { font-size: 0.8rem; line-height: 1.6; color: var(--muted); }
 .photo-card figcaption strong {
@@ -2305,8 +2368,6 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
   border: 1px solid var(--line);
   box-shadow: var(--shadow-md);
 }
-.p-siem { grid-column: span 5; }
-.p-attendance { grid-column: span 7; }
 .skills-web {
   margin-top: 26px;
   font-family: var(--font-mono);
@@ -2662,329 +2723,120 @@ a.contact-link:hover { background: var(--surface-2); border-color: var(--line); 
     <div class="wrap">
       <header class="section-head" data-reveal>
         <p class="section-kicker"><b>02</b> Projects</p>
-        <h2 class="section-title" id="projects-title">Four security <span class="grad">projects.</span></h2>
+        <h2 class="section-title" id="projects-title">Four <span class="grad">projects.</span></h2>
       </header>
 
-      <!-- Featured: Home SOC Lab -->
-      <article class="featured spotlight" data-reveal aria-labelledby="p-lab-title">
-        <div class="featured-head">
-          <div class="featured-intro">
-            <div class="featured-badges">
-              <span class="chip chip-accent">Featured Project</span>
-              <span class="chip">Home SOC Lab</span>
+      <div class="project-grid">
+      <!-- Home SOC Lab -->
+      <article class="project-card p-lab spotlight" data-reveal aria-labelledby="p-lab-title">
+        <figure class="p-media">
+          <img src="assets/projects/home-soc-flow.png" width="1800" height="787" alt="Home SOC Lab data-flow diagram: Kali Linux running the Caldera server tasks the Windows 10 endpoint through the Sandcat agent, Sysmon records the activity, and the Splunk Universal Forwarder ships the events to Splunk Enterprise on Ubuntu" loading="lazy" decoding="async">
+        </figure>
+        <div class="project-inner">
+          <div class="project-top">
+            <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span class="project-type">Featured · Home SOC Lab</span>
+          </div>
+          <h3 id="p-lab-title">Home SOC Lab — Red Team Automation &amp; Blue Team Detection</h3>
+          <p class="project-desc">Caldera on Kali attacks a Windows 10 endpoint with Sysmon; Splunk collects the telemetry and turns it into detections and dashboards.</p>
+          <div class="project-foot">
+            <div class="p-actions">
+              <a class="project-link" href="https://github.com/3BS5030/Home-SOC-Lab-Caldera-Sysmon-Splunk" target="_blank" rel="noopener noreferrer" aria-label="Home SOC Lab repository on GitHub (opens in new tab)">
+                GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+              <a class="project-link p-link-li" href="https://lnkd.in/p/eQrXuJhF" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn post about this project (opens in new tab)">
+                <svg class="icon icon-fill" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
+              </a>
             </div>
-            <h3 id="p-lab-title">Home SOC Lab — Red Team Automation &amp; Blue Team Detection</h3>
-            <p class="project-desc">
-              Caldera on Kali runs ATT&amp;CK-aligned activity against a Windows 10 endpoint with Sysmon;
-              the Splunk Universal Forwarder ships that telemetry to Splunk Enterprise on Ubuntu for
-              detection, alerting and investigation.
-            </p>
-            <div class="featured-tech" aria-label="Technologies used">
-              <span class="chip">Kali Linux</span>
-              <span class="chip">MITRE Caldera</span>
-              <span class="chip">Windows 10</span>
-              <span class="chip">Sysmon</span>
-              <span class="chip">Splunk Universal Forwarder</span>
-              <span class="chip">Ubuntu</span>
-              <span class="chip">Splunk Enterprise</span>
-              <span class="chip">SPL</span>
-              <span class="chip">MITRE ATT&amp;CK</span>
-            </div>
-          </div>
-
-          <div class="contribution">
-            <h4>My Contribution</h4>
-            <ul>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Designed and built the three-machine lab across Kali, Windows 10, and Ubuntu.</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Configured Sysmon and the Splunk Universal Forwarder to collect and ship endpoint telemetry.</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Wrote SPL detection searches, alerts, and monitoring dashboards in Splunk Enterprise.</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Used Caldera to emulate ATT&amp;CK-aligned behaviour, then investigated the resulting alerts.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="lab-diagram">
-          <div class="lab-panel">
-            <div class="lab-top">
-              <span class="lab-title">
-                <span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>home-soc-lab / architecture</span>
-              </span>
-              <span class="lab-status">Controlled lab environment</span>
-            </div>
-
-            <div class="lab-flow" role="img" aria-label="Architecture diagram: Kali Linux running MITRE Caldera executes simulated activity on a Windows 10 endpoint with Sysmon and Splunk Universal Forwarder, which forwards logs to Splunk Enterprise on Ubuntu Linux for SPL detections, alerts, and dashboards.">
-              <div class="lab-node node-attacker">
-                <div class="node-top">
-                  <span class="node-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
-                  <span class="node-kicker">Adversary Emulation</span>
-                </div>
-                <h4>Kali Linux</h4>
-                <p class="node-sub">MITRE Caldera</p>
-                <ul class="node-list">
-                  <li>Controlled adversary emulation</li>
-                  <li>ATT&amp;CK-aligned activity</li>
-                </ul>
-              </div>
-
-              <div class="lab-link" aria-hidden="true">
-                <span class="link-label">Simulated activity</span>
-                <span class="link-track"></span>
-              </div>
-
-              <div class="lab-node node-endpoint">
-                <div class="node-top">
-                  <span class="node-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>
-                  <span class="node-kicker">Target Endpoint</span>
-                </div>
-                <h4>Windows 10</h4>
-                <p class="node-sub">Sysmon · Splunk Universal Forwarder</p>
-                <ul class="node-list">
-                  <li>Process &amp; endpoint telemetry</li>
-                  <li>Log forwarding to the SIEM</li>
-                </ul>
-              </div>
-
-              <div class="lab-link delay" aria-hidden="true">
-                <span class="link-label">Log forwarding</span>
-                <span class="link-track"></span>
-              </div>
-
-              <div class="lab-node node-siem">
-                <div class="node-top">
-                  <span class="node-icon"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></span>
-                  <span class="node-kicker">SIEM &amp; Detection</span>
-                </div>
-                <h4>Ubuntu Linux</h4>
-                <p class="node-sub">Splunk Enterprise</p>
-                <ul class="node-list">
-                  <li>SPL searches, alerts &amp; dashboards</li>
-                  <li>Investigation &amp; threat hunting</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="lab-pipeline" aria-label="Detection pipeline">
-              <span>Adversary emulation</span><span class="pipe-arrow" aria-hidden="true">→</span>
-              <span>Sysmon telemetry</span><span class="pipe-arrow" aria-hidden="true">→</span>
-              <span>Universal Forwarder</span><span class="pipe-arrow" aria-hidden="true">→</span>
-              <span>Splunk indexing</span><span class="pipe-arrow" aria-hidden="true">→</span>
-              <span>SPL detection</span><span class="pipe-arrow" aria-hidden="true">→</span>
-              <span>Alert triage &amp; hunting</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="lab-visuals">
-          <div class="spl-card">
-            <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span> splunk · index=main · WIN10-LAB</div>
-            <pre class="spl-code"><code><span class="spl-key">index</span>=main sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
-<span class="spl-key">host</span>="WIN10-LAB" EventCode=1
-| <span class="spl-op">search</span> CommandLine="*ipconfig*" OR CommandLine="*arp -a*"
-         OR CommandLine="*nslookup*" OR CommandLine="*Compress-Archive*"
-| <span class="spl-op">table</span> _time Image ParentImage CommandLine ProcessId
-| <span class="spl-op">sort</span> -_time</code></pre>
-            <div class="spl-out">
-              <span class="spl-cols">_time · Image · ParentImage · CommandLine · ProcessId</span>
-              <span class="spl-note">Caldera ability: HomeSOC — Windows Network Configuration Discovery → Sysmon Event ID 1</span>
-            </div>
-          </div>
-
-          <div class="bars-card">
-            <p class="mono-label">Splunk dashboard · 18 panels</p>
-            <ul class="bars">
-              <li><span class="bar-label">Overview</span><span class="bar-track"><i style="width:100%"></i></span><span class="bar-val">4</span></li>
-              <li><span class="bar-label">Network Intelligence</span><span class="bar-track"><i style="width:75%"></i></span><span class="bar-val">3</span></li>
-              <li><span class="bar-label">Security Activity</span><span class="bar-track"><i style="width:50%"></i></span><span class="bar-val">2</span></li>
-              <li><span class="bar-label">Adversary Behavior</span><span class="bar-track"><i style="width:50%"></i></span><span class="bar-val">2</span></li>
-              <li><span class="bar-label">File Intelligence</span><span class="bar-track"><i style="width:50%"></i></span><span class="bar-val">2</span></li>
-              <li><span class="bar-label">Registry Intelligence</span><span class="bar-track"><i style="width:50%"></i></span><span class="bar-val">2</span></li>
-              <li><span class="bar-label">Investigation</span><span class="bar-track"><i style="width:50%"></i></span><span class="bar-val">2</span></li>
-              <li><span class="bar-label">Caldera Monitoring</span><span class="bar-track"><i style="width:25%"></i></span><span class="bar-val">1</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="featured-caps">
-          <div class="cap">
-            <span class="cap-num">01</span>
-            <h4>Adversary emulation</h4>
-            <p>Controlled MITRE ATT&amp;CK-aligned activity generated with MITRE Caldera.</p>
-          </div>
-          <div class="cap">
-            <span class="cap-num">02</span>
-            <h4>Telemetry collection</h4>
-            <p>Sysmon endpoint events shipped to Splunk through the Universal Forwarder.</p>
-          </div>
-          <div class="cap">
-            <span class="cap-num">03</span>
-            <h4>Detection engineering</h4>
-            <p>SPL searches, alerts, and monitoring dashboards built over the collected telemetry.</p>
-          </div>
-          <div class="cap">
-            <span class="cap-num">04</span>
-            <h4>Hunting &amp; investigation</h4>
-            <p>Alert-driven investigation and documentation across the lab environment.</p>
           </div>
         </div>
       </article>
 
-      <!-- Supporting projects -->
-      <div class="project-grid">
-
-        <article class="project-card p-phishing spotlight" data-reveal aria-labelledby="p-phish-title">
-          <div class="project-inner">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
-              <span class="project-type">Graduation Project · 2026</span>
-            </div>
-            <h3 id="p-phish-title">AI-Powered Phishing URL Detection System</h3>
-            <p class="project-desc">
-              Classifies URLs as phishing or malicious. Four models trained on 63,000+ records, then
-              wired into an ASP.NET Core app.
-            </p>
-
-            <div class="metrics" role="list" aria-label="Project highlights">
-              <div class="metric" role="listitem">
-                <strong>4</strong>
-                <span>machine learning models</span>
-              </div>
-              <div class="metric" role="listitem">
-                <strong>63,000+</strong>
-                <span>URL records processed</span>
-              </div>
-              <div class="metric highlight" role="listitem">
-                <strong>98%</strong>
-                <span>reported accuracy</span>
-              </div>
-            </div>
-            <p class="metric-note">Graduation project grade A+ · accuracy as reported for the project.</p>
-
-            <span class="mini-label">What I Built</span>
-            <ul class="capabilities">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Trained four machine-learning models for phishing and malicious URL detection.</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Processed 63,000+ URL records and engineered features for threat classification.</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Integrated the detection system with an ASP.NET Core application.</li>
-            </ul>
-
-            <div class="project-foot">
-              <div class="tech-row" aria-label="Technologies used">
-                <span class="chip">Python</span>
-                <span class="chip">Machine Learning</span>
-                <span class="chip">ASP.NET Core</span>
-              </div>
-              <a class="project-link" href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="More projects on Abdelrahman's GitHub profile (opens in new tab)">
-                More on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+      <!-- AI-Powered Phishing URL Detection System -->
+      <article class="project-card p-phishing spotlight" data-reveal aria-labelledby="p-phish-title">
+        <figure class="p-media">
+          <img src="assets/projects/phishing-url-scan.jpg" width="1268" height="856" alt="URL Scan dashboard of the phishing detector showing a scanned URL, a malicious verdict with 99 percent threat level, and the feature contributions of the Random Forest model" loading="lazy" decoding="async">
+        </figure>
+        <div class="project-inner">
+          <div class="project-top">
+            <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <span class="project-type">Graduation Project · 2026</span>
+          </div>
+          <h3 id="p-phish-title">AI-Powered Phishing URL Detection System</h3>
+          <p class="project-desc">Four models trained on 63,000+ URL records and served through an ASP.NET Core app. Graduation project, graded A+.</p>
+          <div class="project-foot">
+            <div class="p-actions">
+              <a class="project-link" href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="Abdelrahman's GitHub profile (opens in new tab)">
+                GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+              <a class="project-link p-link-li" href="https://lnkd.in/p/eTm3Y8Bg" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn post about this project (opens in new tab)">
+                <svg class="icon icon-fill" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
               </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="project-card p-email spotlight" data-reveal style="--reveal-delay: 80ms" aria-labelledby="p-email-title">
-          <div class="project-inner">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
-              <span class="project-type">Security Tooling · Python</span>
-            </div>
-            <h3 id="p-email-title">Email Header Analyzer</h3>
-            <p class="project-desc">
-              Offline analysis of SPF, DKIM and DMARC results, Received chains, attachments and URLs,
-              with IOC extraction and JSON or text evidence export.
-            </p>
-
-            <div class="terminal" aria-hidden="true">
-              <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span> email_header_analyzer</div>
-              <p class="term-line"><span class="prompt">$</span>analyze --header message.eml</p>
-              <p class="term-out">SPF · DKIM · DMARC</p>
-              <p class="term-out">Received chain inspection</p>
-              <p class="term-out">Attachments &amp; URL review</p>
-              <p class="term-out">IOC extraction</p>
-              <p class="term-line"><span class="prompt">$</span>export --format <b>json</b> | <b>txt</b></p>
-            </div>
-
-            <span class="mini-label">Capabilities</span>
-            <ul class="capabilities">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> SPF, DKIM, and DMARC analysis with Received-chain inspection.</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Attachment and URL review, plus IOC extraction.</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Investigation evidence exported as JSON and plain text.</li>
-            </ul>
-
-            <div class="project-foot">
-              <div class="tech-row" aria-label="Technologies used">
-                <span class="chip">Python</span>
-                <span class="chip">Email Security</span>
-                <span class="chip">SPF / DKIM / DMARC</span>
-                <span class="chip">IOC Extraction</span>
-              </div>
-              <a class="project-link" href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="More projects on Abdelrahman's GitHub profile (opens in new tab)">
-                More on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+      <!-- Email Header Analyzer -->
+      <article class="project-card p-email spotlight" data-reveal style="--reveal-delay: 80ms" aria-labelledby="p-email-title">
+        <figure class="p-media">
+          <img src="assets/projects/email-header-analyzer.jpg" width="1280" height="680" alt="Email Header Analyzer showing SPF pass, DKIM pass and DMARC fail for a sample message, with the mail-flow trail from source to destination" loading="lazy" decoding="async">
+        </figure>
+        <div class="project-inner">
+          <div class="project-top">
+            <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span class="project-type">Security Tooling · Python</span>
+          </div>
+          <h3 id="p-email-title">Email Header Analyzer</h3>
+          <p class="project-desc">Offline SPF, DKIM and DMARC analysis with Received-chain inspection, IOC extraction and JSON or text evidence export.</p>
+          <div class="project-foot">
+            <div class="p-actions">
+              <a class="project-link" href="https://github.com/3BS5030/Email-Header-Anlayzer" target="_blank" rel="noopener noreferrer" aria-label="Email Header Analyzer repository on GitHub (opens in new tab)">
+                GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+              <a class="project-link p-link-li" href="https://lnkd.in/p/e7-qGYs6" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn post about this project (opens in new tab)">
+                <svg class="icon icon-fill" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
               </a>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="project-card p-siem spotlight" data-reveal style="--reveal-delay: 80ms" aria-labelledby="p-siem-title">
-          <div class="project-inner">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></span>
-              <span class="project-type">Network Analysis · Python</span>
-            </div>
-            <h3 id="p-siem-title">SIEM Network Analyzer</h3>
-            <p class="project-desc">
-              QRadar-style desktop GUI over tshark: live capture, filters, analytics dashboards and
-              packet inspection in one Python application.
-            </p>
-
-            <div class="project-foot">
-              <div class="tech-row" aria-label="Technologies used">
-                <span class="chip">Python</span>
-                <span class="chip">PyQt6</span>
-                <span class="chip">tshark</span>
-                <span class="chip">PCAP</span>
-              </div>
-              <a class="project-link" href="https://github.com/3BS5030/wiresharkQuery-Optimizer" target="_blank" rel="noopener noreferrer" aria-label="SIEM Network Analyzer repository on GitHub (opens in new tab)">
-                View repo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+      <!-- Attendance System -->
+      <article class="project-card p-attendance spotlight" data-reveal aria-labelledby="p-attend-title">
+        <figure class="p-media p-media--trio">
+          <div class="p-shot">
+            <img src="assets/projects/attendance-dashboard.jpg" width="1280" height="577" alt="Attendance dashboard with the current status reading Not Checked In, the Check In and Check Out panels, the 08:00 to 23:00 shift window and a synced status line" loading="lazy" decoding="async">
+            <span class="p-shot-tag">Dashboard</span>
+          </div>
+          <div class="p-shot">
+            <img src="assets/projects/attendance-checkin.jpg" width="1280" height="581" alt="Face Verification dialog for Check In showing the live camera feed, the liveness challenge Blink once and the status No face detected" loading="lazy" decoding="async">
+            <span class="p-shot-tag">Check in</span>
+          </div>
+          <div class="p-shot">
+            <img src="assets/projects/attendance-checkout.jpg" width="1280" height="582" alt="Face Verification dialog for Check Out showing the live camera feed with the challenge completed and the similarity score below the match threshold" loading="lazy" decoding="async">
+            <span class="p-shot-tag">Check out</span>
+          </div>
+        </figure>
+        <div class="project-inner">
+          <div class="project-top">
+            <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
+            <span class="project-type">Full-Stack Application · React &amp; .NET Core</span>
+          </div>
+          <h3 id="p-attend-title">Attendance System with Face Recognition</h3>
+          <p class="project-desc">Face recognition for attendance with liveness checks, so a photo cannot stand in for a person.</p>
+          <div class="project-foot">
+            <div class="p-actions">
+              <a class="project-link" href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="Abdelrahman's GitHub profile (opens in new tab)">
+                GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+              <a class="project-link p-link-li" href="https://lnkd.in/p/eAVitdpj" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn post about this project (opens in new tab)">
+                <svg class="icon icon-fill" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
               </a>
             </div>
           </div>
-        </article>
-
-        <article class="project-card p-attendance spotlight" data-reveal aria-labelledby="p-attend-title">
-          <div class="project-inner">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
-              <span class="project-type">Full-Stack Application · React &amp; .NET Core</span>
-            </div>
-            <h3 id="p-attend-title">Attendance System with Face Recognition</h3>
-            <p class="project-desc">
-              Face recognition for attendance, with face-movement liveness checks to confirm a real
-              person is present and deter spoofing.
-            </p>
-
-            <div class="project-foot">
-              <div class="tech-row" aria-label="Technologies used">
-                <span class="chip">React</span>
-                <span class="chip">.NET Core API</span>
-                <span class="chip">Face Recognition</span>
-                <span class="chip">Liveness Detection</span>
-              </div>
-              <a class="project-link" href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="More projects on Abdelrahman's GitHub profile (opens in new tab)">
-                More on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="scan-frame" aria-hidden="true">
-            <span class="scan-chip">Liveness Check</span>
-            <span class="scan-chip bottom">Face Movement Verification</span>
-            <span class="scan-corner tl"></span>
-            <span class="scan-corner tr"></span>
-            <span class="scan-corner bl"></span>
-            <span class="scan-corner br"></span>
-            <span class="scan-face"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
-            <span class="scan-line"></span>
-          </div>
-        </article>
+        </div>
+      </article>
       </div>
 
       <p class="projects-note" data-reveal>
