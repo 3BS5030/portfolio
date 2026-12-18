@@ -1,232 +1,3526 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abdelrahman Ali Abas | Junior SOC Analyst</title>
-<meta name="description" content="Abdelrahman Ali Abas, junior SOC analyst in Cairo: alert triage, log analysis, threat hunting and incident response with Splunk, ELK and QRadar.">
+<title>Abdelrahman Ali Abas — Junior SOC Analyst | Security Operations &amp; Threat Hunting</title>
+<meta name="description" content="Abdelrahman Ali Abas is a Junior SOC Analyst in Cairo focused on security operations, threat hunting, incident response, SIEM and detection engineering.">
+<meta name="author" content="Abdelrahman Ali Abas">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235fe3cd'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%230b0e13' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-</head>
-<body id="top">
+<meta id="meta-theme-color" name="theme-color" content="#060a0f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdelrahman Ali Abas — Junior SOC Analyst">
+<meta property="og:description" content="Security operations, threat hunting and incident response. Hands-on Splunk, QRadar, ELK and memory forensics.">
+<meta property="og:image" content="assets/portrait.jpg">
+<meta property="og:image:alt" content="Abdelrahman Ali Abas at his graduation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Abdelrahman Ali Abas — Junior SOC Analyst">
+<meta name="twitter:description" content="Turning raw telemetry into defensible detection. SOC operations, threat hunting and incident response.">
+<meta name="twitter:image" content="assets/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232dd4bf'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='13.5' font-weight='700' fill='%23032b26' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('aa-theme');
+      if (t === 'light' || t === 'dark') d.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Abdelrahman Ali Abas",
+  "jobTitle": "Junior SOC Analyst",
+  "email": "mailto:abdelrahmanaliabas@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Helwan University" },
+  "knowsAbout": ["Security Operations", "Threat Hunting", "Incident Response", "SIEM", "Splunk", "IBM QRadar", "FortiSIEM", "MITRE ATT&CK", "Memory Forensics", "Detection Engineering"],
+  "sameAs": [
+    "https://linkedin.com/in/abdelrahman-ali-303a712a5",
+    "https://github.com/3BS5030",
+    "https://medium.com/@az1004315"
+  ]
+}
+</script>
+<style>
+/* ==========================================================================
+   Abdelrahman Ali Abas — Portfolio
+   Single-file, dependency-free stylesheet. Dark-first with a light theme.
+   ========================================================================== */
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top">Abdelrahman Ali Abas</a>
-    <nav class="nav">
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
+:root {
+  /* type */
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* dark palette (default) */
+  --bg: #060a0f;
+  --bg-soft: #080e15;
+  --surface: #0b121b;
+  --surface-2: #0f1823;
+  --surface-glass: rgba(11, 18, 27, 0.8);
+  --card: rgba(13, 22, 33, 0.72);
+  --line: rgba(148, 163, 184, 0.13);
+  --line-strong: rgba(148, 163, 184, 0.24);
+  --text: #e8eef5;
+  --text-soft: #b4c0cf;
+  --muted: #7f8fa3;
+  --accent: #2dd4bf;
+  --accent-bright: #5eead4;
+  --accent-deep: #0d9488;
+  --accent-ink: #032b26;
+  --accent-soft: rgba(45, 212, 191, 0.09);
+  --accent-line: rgba(45, 212, 191, 0.3);
+  --accent-shadow: rgba(45, 212, 191, 0.45);
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.08);
+  --amber-line: rgba(251, 191, 36, 0.24);
+  --grad: linear-gradient(100deg, var(--accent-bright) 0%, var(--accent) 45%, #34d399 100%);
+  --glow-1: rgba(45, 212, 191, 0.13);
+  --glow-2: rgba(56, 110, 255, 0.09);
+  --spot: rgba(45, 212, 191, 0.1);
+  --header-bg: rgba(6, 10, 15, 0.76);
+  --shadow-md: 0 18px 44px -22px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 36px 80px -34px rgba(0, 0, 0, 0.8);
+  --selection: rgba(45, 212, 191, 0.32);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #f5f8f7;
+  --bg-soft: #edf3f1;
+  --surface: #ffffff;
+  --surface-2: #f1f6f4;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --card: rgba(255, 255, 255, 0.84);
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.18);
+  --text: #0a1620;
+  --text-soft: #34495c;
+  --muted: #5c7083;
+  --accent: #0f766e;
+  --accent-bright: #0d9488;
+  --accent-deep: #115e59;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(15, 118, 110, 0.07);
+  --accent-line: rgba(15, 118, 110, 0.26);
+  --accent-shadow: rgba(15, 118, 110, 0.3);
+  --emerald: #059669;
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.07);
+  --amber-line: rgba(180, 83, 9, 0.22);
+  --grad: linear-gradient(100deg, #0f766e 0%, #0d9488 50%, #059669 100%);
+  --glow-1: rgba(15, 118, 110, 0.1);
+  --glow-2: rgba(59, 130, 246, 0.07);
+  --spot: rgba(15, 118, 110, 0.07);
+  --header-bg: rgba(245, 248, 247, 0.8);
+  --shadow-md: 0 18px 40px -24px rgba(15, 23, 42, 0.24);
+  --shadow-lg: 0 34px 70px -34px rgba(15, 23, 42, 0.3);
+  --selection: rgba(15, 118, 110, 0.2);
+  color-scheme: light;
+}
+
+/* ---------- reset & base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+strong, b { font-weight: 650; }
+em { font-style: normal; }
+
+::selection { background: var(--selection); color: var(--text); }
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px; left: 10px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.icon-fill { fill: currentColor; stroke: none; }
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.grad {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.btn .icon { width: 16px; height: 16px; transition: transform 0.25s ease; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+  color: var(--accent-ink);
+  box-shadow: 0 14px 34px -16px var(--accent-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 42px -16px var(--accent-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn-primary:hover .icon-dl { transform: translateY(2px); }
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--text);
+  background: transparent;
+}
+.btn-ghost:hover {
+  border-color: var(--accent-line);
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+.btn-ghost:hover .icon-arrow { transform: translateX(3px); }
+
+.btn-sm { padding: 10px 15px; font-size: 0.82rem; border-radius: 10px; }
+.btn-lg { padding: 15px 26px; font-size: 0.95rem; border-radius: 13px; }
+.btn-block { width: 100%; }
+
+.icon-btn {
+  width: 40px; height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-soft);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.icon-btn:hover { color: var(--accent-bright); border-color: var(--accent-line); background: var(--accent-soft); }
+.icon-btn .icon { width: 18px; height: 18px; }
+
+html[data-theme="dark"] .theme-icon-sun { display: none; }
+html[data-theme="light"] .theme-icon-moon { display: none; }
+
+/* ---------- chips / labels ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+.chip-accent { color: var(--accent-bright); background: var(--accent-soft); border-color: var(--accent-line); }
+.chip-amber { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
+.chip-amber::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- reveal on scroll (only when JS is available) ---------- */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ---------- spotlight hover ---------- */
+
+.spotlight { position: relative; overflow: hidden; isolation: isolate; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 44%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* ==========================================================================
+   Header & navigation
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.site-header.is-scrolled { border-bottom-color: var(--line); }
+
+.nav-shell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.93rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 36px; height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(140deg, var(--accent-bright), var(--accent-deep));
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  box-shadow: 0 10px 24px -12px var(--accent-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.brand-name span { color: var(--muted); font-weight: 500; }
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline: auto;
+}
+.nav-link {
+  position: relative;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 11px; right: 11px; bottom: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.is-active { color: var(--text); }
+.nav-link.is-active::after { transform: scaleX(1); }
+
+.header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.nav-toggle { display: none; }
+.nav-toggle .icon-close { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+.mobile-nav { display: none; }
+.mobile-nav[hidden] { display: none !important; }
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(60px, 8vh, 96px) 0 clamp(64px, 8vh, 92px);
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(760px 560px at 78% 18%, var(--glow-1), transparent 64%),
+    radial-gradient(620px 520px at 2% 88%, var(--glow-2), transparent 66%);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 68px 68px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 62% 36%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 72% 68% at 62% 36%, #000 0%, transparent 72%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+.pulse-dot {
+  position: relative;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  flex: none;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid var(--emerald);
+  opacity: 0;
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  80%, 100% { transform: scale(1.7); opacity: 0; }
+}
+
+.hero h1 {
+  margin: 22px 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 5.6vw, 4.55rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.hero h1 .grad { display: inline-block; padding-bottom: 0.04em; }
+
+.hero-headline {
+  max-width: 20ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 2.1vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.34;
+  letter-spacing: -0.02em;
+  color: var(--text-soft);
+}
+.hero-headline strong { font-weight: 600; color: var(--text); }
+
+.hero-role {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.hero-lede {
+  max-width: 54ch;
+  margin-top: 18px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--line);
+  max-width: 470px;
+}
+.hero-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.hero-socials a:hover { color: var(--text); background: var(--surface-2); transform: translateY(-1px); }
+.hero-socials .icon { width: 16px; height: 16px; color: var(--text-soft); transition: color 0.2s ease; }
+.hero-socials a:hover .icon { color: var(--accent-bright); }
+
+/* hero visual */
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 18px;
+  isolation: isolate;
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  left: 50%; top: 50%;
+  width: 128%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow-1), transparent 72%);
+  pointer-events: none;
+}
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%; left: 52%;
+  width: 540px; height: 540px;
+  max-width: 140%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed var(--line-strong);
+  opacity: 0.7;
+  animation: orbit 70s linear infinite;
+  pointer-events: none;
+}
+@keyframes orbit { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.portrait-shell {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 392px);
+  padding: 9px;
+  border-radius: 27px;
+  background: linear-gradient(152deg, var(--accent-line) 0%, var(--line) 34%, var(--line) 62%, rgba(59, 130, 246, 0.28) 100%);
+  box-shadow: var(--shadow-lg);
+}
+.portrait-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 19px;
+  aspect-ratio: 4 / 5;
+  background: var(--surface-2);
+}
+.portrait-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 52% 16%;
+  filter: saturate(0.95) contrast(1.03);
+}
+.portrait-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 46%, rgba(4, 9, 14, 0.68) 100%),
+    linear-gradient(115deg, rgba(45, 212, 191, 0.12), transparent 38%);
+  pointer-events: none;
+}
+.portrait-caption {
+  position: absolute;
+  left: 16px; bottom: 15px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(236, 244, 250, 0.88);
+}
+.portrait-caption::before { content: ""; width: 14px; height: 1px; background: var(--accent-bright); }
+
+.corner {
+  position: absolute;
+  z-index: 4;
+  width: 22px; height: 22px;
+  border: 0 solid var(--accent-bright);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.corner-tl { top: -5px; left: -5px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 12px; }
+.corner-tr { top: -5px; right: -5px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 12px; }
+.corner-bl { bottom: -5px; left: -5px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 12px; }
+.corner-br { bottom: -5px; right: -5px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 12px; }
+
+.float-card {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-md);
+  animation: float 7s ease-in-out infinite alternate;
+}
+.float-icon {
+  width: 32px; height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-bright);
+}
+.float-icon .icon { width: 16px; height: 16px; }
+.float-text strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  white-space: nowrap;
+}
+.float-text span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.float-status { top: 30px; left: -16px; }
+.float-stack { bottom: 42px; right: -14px; animation-delay: -3.2s; }
+@keyframes float {
+  from { transform: translateY(-5px); }
+  to { transform: translateY(6px); }
+}
+
+/* ---------- toolkit rail ---------- */
+
+.signal-strip {
+  position: relative;
+  z-index: 2;
+  padding: 19px 0;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.signal-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 32px; }
+.signal-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+.signal-label::before { content: ""; width: 18px; height: 1px; background: var(--accent); }
+.signal-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-soft);
+}
+.signal-list li {
+  position: relative;
+  padding-left: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.signal-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.55;
+  transform: translateY(-50%);
+}
+
+/* ==========================================================================
+   Shared section scaffolding
+   ========================================================================== */
+
+.section {
+  position: relative;
+  padding: clamp(76px, 9vw, 120px) 0;
+  scroll-margin-top: 72px;
+}
+.section-projects {
+  background: radial-gradient(900px 520px at 88% 4%, var(--glow-2), transparent 66%);
+}
+.section-head { max-width: 760px; margin-bottom: clamp(34px, 4.6vw, 54px); }
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.section-kicker::before { content: ""; width: 26px; height: 1px; background: var(--accent-line); }
+.section-kicker b { font-weight: 500; color: var(--accent-bright); }
+.section-title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.section-lede {
+  max-width: 60ch;
+  margin-top: 16px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: clamp(36px, 5vw, 68px);
+  align-items: start;
+}
+.about-copy > p {
+  max-width: 62ch;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+.about-copy > p + p { margin-top: 16px; }
+.about-copy > p.lead {
+  font-size: clamp(1.08rem, 1.6vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+.pillar {
+  display: flex;
+  gap: 13px;
+  padding: 17px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.pillar:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+.pillar-icon {
+  width: 36px; height: 36px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-bright);
+}
+.pillar-icon .icon { width: 17px; height: 17px; }
+.pillar h3 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.pillar p { margin-top: 4px; font-size: 0.78rem; line-height: 1.6; color: var(--muted); }
+
+.facts-stack {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 14px;
+}
+.fact-card {
+  padding: 24px 24px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.fact-card > h3 { margin-bottom: 8px; position: relative; z-index: 1; }
+.fact-card dl { position: relative; z-index: 1; }
+.fact-row {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.8rem;
+}
+.fact-row:last-child { border-bottom: 0; }
+.fact-row dt { color: var(--muted); line-height: 1.5; }
+.fact-row dd { color: var(--text-soft); font-weight: 600; line-height: 1.5; }
+
+.now-card {
+  padding: 22px 24px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--accent-line);
+  background: linear-gradient(160deg, var(--accent-soft), transparent 62%), var(--card);
+}
+.now-head { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+.now-head .mono-label { color: var(--accent-bright); }
+.now-list { display: grid; gap: 12px; }
+.now-list li { position: relative; padding-left: 15px; font-size: 0.8rem; line-height: 1.5; }
+.now-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.55em;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.now-list strong { display: block; font-weight: 600; color: var(--text); }
+.now-list span { display: block; color: var(--muted); font-size: 0.76rem; }
+
+/* ==========================================================================
+   Projects — featured SOC lab
+   ========================================================================== */
+
+.featured {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--accent-soft) 0%, transparent 34%), var(--card);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  margin-bottom: 22px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.featured:hover { border-color: var(--accent-line); box-shadow: var(--shadow-lg); }
+.featured > * { position: relative; z-index: 1; }
+
+.featured-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(24px, 3.4vw, 40px) clamp(22px, 3.4vw, 40px) 0;
+}
+.featured-badges { display: flex; flex-wrap: wrap; gap: 7px; }
+.featured h3 {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.project-desc { margin-top: 13px; font-size: 0.93rem; line-height: 1.75; color: var(--text-soft); }
+.featured .project-desc { max-width: 58ch; }
+
+.contribution {
+  align-self: start;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--accent-line);
+}
+.contribution h4 {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+.contribution ul { display: grid; gap: 10px; margin-top: 14px; }
+.contribution li {
+  display: flex;
+  gap: 9px;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.contribution li .icon { width: 13px; height: 13px; margin-top: 4px; color: var(--accent-bright); }
+
+.featured-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+
+/* lab diagram — always dark, like an embedded console */
+
+.lab-diagram { padding: 24px clamp(22px, 3.4vw, 40px) clamp(22px, 3vw, 34px); }
+
+.lab-panel {
+  --lab-bg: #050b11;
+  --lab-line: rgba(148, 163, 184, 0.16);
+  --lab-text: #e7f0f8;
+  --lab-soft: #a2b4c5;
+  --lab-muted: #8ea1b4;
+  --lab-dim: #647a8e;
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px 17px;
+  border-radius: 17px;
+  border: 1px solid var(--lab-line);
+  background: radial-gradient(680px 280px at 8% 0%, rgba(52, 211, 153, 0.08), transparent 62%), var(--lab-bg);
+  color: var(--lab-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  color-scheme: dark;
+}
+.lab-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 95% at 50% 50%, #000, transparent 88%);
+  mask-image: radial-gradient(ellipse 90% 95% at 50% 50%, #000, transparent 88%);
+  pointer-events: none;
+}
+.lab-panel > * { position: relative; z-index: 1; }
+
+.lab-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.lab-title { display: inline-flex; align-items: center; gap: 10px; }
+.lab-dots { display: inline-flex; gap: 5px; }
+.lab-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(148, 163, 184, 0.28); }
+.lab-dots i:first-child { background: rgba(52, 211, 153, 0.7); }
+.lab-title span {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lab-dim);
+}
+.lab-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  background: rgba(52, 211, 153, 0.07);
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+}
+.lab-status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #34d399; }
+
+.lab-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) 80px minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: 22px;
+}
+.lab-node {
+  --node: #34d399;
+  --node-soft: rgba(52, 211, 153, 0.08);
+  --node-line: rgba(52, 211, 153, 0.22);
+  min-width: 0;
+  padding: 15px 15px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--lab-line);
+  background: rgba(10, 19, 29, 0.88);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.lab-node:hover { border-color: var(--node-line); transform: translateY(-2px); }
+.node-attacker { --node: #fbbf24; --node-soft: rgba(251, 191, 36, 0.08); --node-line: rgba(251, 191, 36, 0.24); }
+.node-endpoint { --node: #60a5fa; --node-soft: rgba(96, 165, 250, 0.08); --node-line: rgba(96, 165, 250, 0.24); }
+.node-siem { --node: #34d399; --node-soft: rgba(52, 211, 153, 0.08); --node-line: rgba(52, 211, 153, 0.24); }
+.node-top { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+.node-icon {
+  width: 34px; height: 34px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  background: var(--node-soft);
+  border: 1px solid var(--node-line);
+  color: var(--node);
+}
+.node-icon .icon { width: 17px; height: 17px; }
+.node-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--lab-dim);
+}
+.lab-node h4 {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--lab-text);
+}
+.node-sub {
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  line-height: 1.55;
+  color: var(--lab-soft);
+}
+.node-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--lab-line);
+}
+.node-list li {
+  display: flex;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  line-height: 1.5;
+  color: var(--lab-muted);
+}
+.node-list li::before { content: "›"; color: var(--node); font-weight: 600; }
+
+.lab-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 7px;
+}
+.link-label {
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--lab-dim);
+  white-space: nowrap;
+}
+.link-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.16), rgba(148, 163, 184, 0.32));
+}
+.link-track::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 0;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
+  transform: translateY(-50%);
+  animation: travelX 3.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+.link-track::after {
+  content: "";
+  position: absolute;
+  right: -1px; top: 50%;
+  width: 7px; height: 7px;
+  border-top: 2px solid #8ea1b4;
+  border-right: 2px solid #8ea1b4;
+  transform: translateY(-50%) rotate(45deg);
+}
+.lab-link.delay .link-track::before { animation-delay: 1.5s; }
+@keyframes travelX {
+  0% { left: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: calc(100% - 6px); opacity: 0; }
+}
+
+.lab-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 8px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px dashed var(--lab-line);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.02em;
+  color: var(--lab-muted);
+}
+.lab-pipeline span {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--lab-line);
+  background: rgba(10, 19, 29, 0.6);
+  white-space: nowrap;
+}
+.lab-pipeline .pipe-arrow { border: 0; background: none; padding: 0 1px; color: #34d399; }
+
+.featured-caps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.cap { padding: 22px clamp(18px, 2.2vw, 26px) 24px; border-right: 1px solid var(--line); }
+.cap:last-child { border-right: 0; }
+.cap-num {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent-bright);
+}
+.cap h4 {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.cap p { margin-top: 5px; font-size: 0.77rem; line-height: 1.6; color: var(--muted); }
+
+/* project bento grid */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 34px);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-lg);
+}
+.p-phishing { grid-column: span 7; }
+.p-email { grid-column: span 5; }
+.p-attendance { grid-column: span 12; }
+
+.project-inner { display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1; }
+
+.project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.project-icon {
+  width: 42px; height: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-bright);
+}
+.project-icon .icon { width: 19px; height: 19px; }
+.project-type {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+.project-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 2vw, 1.48rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.mini-label {
+  display: block;
+  margin: 20px 0 9px;
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+.capabilities { display: grid; gap: 8px; }
+.capabilities li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+.capabilities .icon { width: 13px; height: 13px; margin-top: 4px; color: var(--accent-bright); }
+.capabilities.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 22px; }
+
+.project-foot { margin-top: auto; }
+.tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px dashed var(--line);
+}
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 13px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.project-link .icon { width: 13px; height: 13px; transition: transform 0.2s ease; }
+.project-link:hover { color: var(--accent-bright); }
+.project-link:hover .icon { transform: translate(2px, -2px); }
+
+/* phishing metrics */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 22px;
+}
+.metric {
+  padding: 13px 12px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.metric strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.metric.highlight strong { color: var(--accent-bright); }
+.metric span { display: block; margin-top: 5px; font-size: 0.66rem; line-height: 1.45; color: var(--muted); }
+.metric-note { margin-top: 9px; font-size: 0.67rem; color: var(--muted); opacity: 0.85; }
+
+/* terminal illustration */
+.terminal {
+  margin-top: 22px;
+  padding: 14px 15px 13px;
+  border-radius: 13px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: radial-gradient(360px 160px at 0% 0%, rgba(52, 211, 153, 0.07), transparent 70%), #050b11;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.8;
+  color: #91a5b8;
+  overflow: hidden;
+  color-scheme: dark;
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 0.56rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #6d8396;
+}
+.term-dots { display: inline-flex; gap: 5px; }
+.term-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(148, 163, 184, 0.28); }
+.term-dots i:first-child { background: rgba(52, 211, 153, 0.7); }
+.term-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #d7e4ee; }
+.term-line .prompt { color: #34d399; margin-right: 7px; }
+.term-line b { color: #9fe8d4; font-weight: 500; }
+.term-out { padding-left: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* attendance layout */
+.p-attendance {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+.p-attendance .project-inner { height: 100%; }
+.scan-frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  min-height: 200px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 46%, var(--accent-soft), transparent 64%),
+    var(--surface-2);
+  color-scheme: inherit;
+}
+.scan-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000, transparent 80%);
+  opacity: 0.9;
+}
+.scan-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent-bright);
+  opacity: 0.9;
+}
+.scan-face .icon { width: 70px; height: 70px; stroke-width: 1.15; }
+.scan-corner {
+  position: absolute;
+  width: 20px; height: 20px;
+  border: 0 solid var(--accent-bright);
+  opacity: 0.75;
+}
+.scan-corner.tl { top: 22px; left: 22px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
+.scan-corner.tr { top: 22px; right: 22px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 8px; }
+.scan-corner.bl { bottom: 22px; left: 22px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 8px; }
+.scan-corner.br { bottom: 22px; right: 22px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 8px; }
+.scan-line {
+  position: absolute;
+  left: 9%; right: 9%;
+  top: 22%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-bright), transparent);
+  box-shadow: 0 0 18px var(--accent);
+  opacity: 0.75;
+  animation: scan 4.2s ease-in-out infinite alternate;
+}
+@keyframes scan {
+  from { top: 20%; }
+  to { top: 80%; }
+}
+.scan-chip {
+  position: absolute;
+  top: 16px; left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--accent-line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  white-space: nowrap;
+}
+.scan-chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); }
+.scan-chip.bottom { top: auto; left: auto; right: 16px; bottom: 16px; color: var(--text-soft); border-color: var(--line); }
+.scan-chip.bottom::before { background: var(--accent); }
+
+.projects-note {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+.projects-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-soft);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.projects-note a:hover { color: var(--accent-bright); border-color: var(--accent); }
+.projects-note .icon { width: 13px; height: 13px; }
+
+/* ==========================================================================
+   Skills
+   ========================================================================== */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+.skill-card {
+  grid-column: span 6;
+  padding: clamp(22px, 3vw, 30px);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-card:hover { border-color: var(--accent-line); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.skill-card > * { position: relative; z-index: 1; }
+.skill-card.skill-wide { grid-column: span 12; }
+.skill-head { display: flex; align-items: center; gap: 13px; margin-bottom: 20px; }
+.skill-icon {
+  width: 42px; height: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 12px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.skill-icon .icon { width: 19px; height: 19px; }
+.skill-head h3 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.skill-sub { margin-top: 3px; font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+.skill-count {
+  margin-left: auto;
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.78rem;
+  font-weight: 550;
+  line-height: 1.35;
+  color: var(--text-soft);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+.tag::before {
+  content: "";
+  width: 4px; height: 4px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  opacity: 0.8;
+}
+.tag:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(-1px); background: var(--accent-soft); }
+.tag.tag-tool { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; padding: 6px 9px; }
+.skill-wide .skill-tags { gap: 8px; }
+.skills-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 20px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.skills-note .icon { width: 15px; height: 15px; margin-top: 3px; color: var(--accent-bright); }
+
+/* ==========================================================================
+   Experience timeline
+   ========================================================================== */
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 18px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 169px; top: 28px; bottom: 28px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent-line), var(--line) 22%, var(--line) 82%, transparent);
+  pointer-events: none;
+}
+.t-item {
+  display: grid;
+  grid-template-columns: 150px 40px minmax(0, 1fr);
+  align-items: start;
+}
+.t-date {
+  padding-top: 27px;
+  padding-right: 2px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+.t-date .t-now { display: block; color: var(--accent-bright); }
+.t-marker { position: relative; align-self: stretch; }
+.t-marker::before {
+  content: "";
+  position: absolute;
+  left: 20px; top: 30px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.t-item.is-current .t-marker::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 0 18px var(--accent-shadow); }
+.t-card {
+  padding: 24px 26px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.t-card:hover { border-color: var(--accent-line); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.t-card > * { position: relative; z-index: 1; }
+.t-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 14px; }
+.t-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+}
+.t-org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 5px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent-bright);
+}
+.t-org .sep { color: var(--muted); font-weight: 400; }
+.t-org .t-context { color: var(--muted); font-weight: 500; }
+.t-points { display: grid; gap: 8px; margin-top: 14px; }
+.t-points li {
+  position: relative;
+  padding-left: 17px;
+  font-size: 0.84rem;
+  line-height: 1.66;
+  color: var(--text-soft);
+}
+.t-points li::before {
+  content: "";
+  position: absolute;
+  left: 1px; top: 0.72em;
+  width: 6px; height: 1.5px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.8;
+}
+.t-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+
+/* ==========================================================================
+   Education & certifications
+   ========================================================================== */
+
+.edu-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 28px);
+  padding: clamp(22px, 3vw, 32px);
+  margin-bottom: 20px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(560px 220px at 0% 0%, var(--accent-soft), transparent 70%),
+    var(--card);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.edu-card > * { position: relative; z-index: 1; }
+.edu-icon {
+  width: 56px; height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.edu-icon .icon { width: 25px; height: 25px; }
+.edu-body .mono-label { display: block; color: var(--accent-bright); margin-bottom: 7px; }
+.edu-body h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.9vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.edu-meta { margin-top: 6px; font-size: 0.81rem; line-height: 1.55; color: var(--muted); }
+.edu-meta span { color: var(--text-soft); font-weight: 600; }
+.edu-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.edu-stat {
+  min-width: 112px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.edu-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+  white-space: nowrap;
+}
+.edu-stat.highlight strong { color: var(--accent-bright); }
+.edu-stat span { display: block; margin-top: 3px; font-size: 0.64rem; line-height: 1.4; color: var(--muted); }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.cert-card {
+  padding: 24px 24px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.cert-card > * { position: relative; z-index: 1; }
+.cert-card.cert-extra { grid-column: span 2; }
+.cert-head { display: flex; align-items: center; gap: 10px; margin-bottom: 17px; }
+.cert-head-icon {
+  width: 32px; height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 9px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.cert-head-icon .icon { width: 15px; height: 15px; }
+.cert-head h3 {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.cert-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.cert-list { display: grid; gap: 13px; }
+.cert-item { display: flex; gap: 10px; align-items: flex-start; }
+.cert-check {
+  width: 19px; height: 19px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.cert-check .icon { width: 10px; height: 10px; stroke-width: 2.2; }
+.cert-check.is-amber { border-color: var(--amber-line); background: var(--amber-soft); color: var(--amber); }
+.cert-body strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+.cert-body span { display: block; margin-top: 2px; font-size: 0.71rem; line-height: 1.5; color: var(--muted); }
+
+.progress {
+  position: relative;
+  height: 5px;
+  margin-top: 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.progress span { display: block; height: 100%; width: 50%; border-radius: inherit; background: var(--grad); }
+.progress-meta { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.04em; color: var(--muted); }
+
+.extra-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 26px; }
+.extra-item { display: flex; gap: 9px; align-items: flex-start; }
+.extra-item::before {
+  content: "";
+  width: 4px; height: 4px;
+  margin-top: 0.62em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.8;
+}
+.extra-item strong { display: block; font-size: 0.79rem; font-weight: 550; line-height: 1.5; color: var(--text-soft); }
+.extra-item span { display: block; font-size: 0.69rem; color: var(--muted); line-height: 1.5; }
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+.section-contact { padding-bottom: clamp(64px, 7vw, 96px); }
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(34px, 6vw, 76px) clamp(22px, 5vw, 64px) clamp(26px, 3.4vw, 40px);
+  border-radius: 28px;
+  border: 1px solid var(--accent-line);
+  background:
+    radial-gradient(640px 340px at 50% 0%, var(--glow-1), transparent 68%),
+    radial-gradient(520px 320px at 100% 100%, var(--glow-2), transparent 70%),
+    var(--card);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  isolation: isolate;
+}
+.contact-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -190px; left: 50%;
+  width: 560px; height: 560px;
+  max-width: 130%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px dashed var(--line-strong);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.contact-card .section-kicker::before { display: none; }
+.contact-title {
+  max-width: 17ch;
+  margin: 16px auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.8vw, 3.55rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.contact-lede {
+  max-width: 54ch;
+  margin: 18px auto 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.contact-actions .btn { white-space: normal; }
+.contact-actions .btn-mail { max-width: 100%; }
+.contact-actions .btn-mail span { overflow-wrap: anywhere; }
+
+.contact-links {
+  display: grid;
+  grid-template-columns: 1.55fr repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: clamp(32px, 4.4vw, 48px);
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+a.contact-link:hover { background: var(--surface-2); border-color: var(--line); transform: translateY(-2px); }
+.contact-link-icon {
+  width: 34px; height: 34px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--accent-bright);
+}
+.contact-link-icon .icon { width: 15px; height: 15px; }
+.contact-link-text { min-width: 0; }
+.contact-link-text small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contact-link-text strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Footer, back-to-top
+   ========================================================================== */
+
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0 30px; }
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.footer-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+.footer-brand .brand-mark { width: 28px; height: 28px; border-radius: 9px; font-size: 0.62rem; box-shadow: none; }
+.footer-brand strong { color: var(--text-soft); font-weight: 600; }
+.footer-note { font-size: 0.72rem; color: var(--muted); }
+.footer-note span { color: var(--accent-bright); }
+
+.to-top {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  z-index: 55;
+  width: 42px; height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-soft);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { color: var(--accent-bright); border-color: var(--accent-line); }
+.to-top .icon { width: 17px; height: 17px; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .nav-desktop { display: none; }
+  .nav-toggle { display: inline-grid; }
+  .brand { margin-right: auto; }
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    z-index: 70;
+    padding: 10px 24px 22px;
+    max-height: calc(100vh - 72px);
+    max-height: calc(100svh - 72px);
+    overflow-y: auto;
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    animation: dropIn 0.22s ease both;
+  }
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .mobile-nav a.m-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 10px;
+    border-radius: 10px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .mobile-nav a.m-link:hover { background: var(--surface-2); color: var(--text); }
+  .mobile-nav a.m-link.is-active { color: var(--accent-bright); background: var(--accent-soft); }
+  .mobile-nav .m-num { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; color: var(--muted); }
+  .mobile-nav .btn { margin-top: 12px; }
+  .mobile-nav .m-socials { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 14px 10px 2px; margin-top: 8px; border-top: 1px dashed var(--line); }
+  .mobile-nav .m-socials a { font-size: 0.78rem; color: var(--muted); padding: 4px 0; }
+  .mobile-nav .m-socials a:hover { color: var(--accent-bright); }
+}
+
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .hero-copy { max-width: 640px; }
+  .hero-headline { max-width: 26ch; }
+  .hero-visual { justify-content: center; padding: 10px 16px 16px; }
+  .portrait-shell { width: min(100%, 360px); margin-inline: auto; }
+  .hero-visual::after { width: 460px; height: 460px; }
+  .float-status { left: 4px; }
+  .float-stack { right: 4px; }
+
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .facts-stack { position: static; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; }
+
+  .featured-head { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .contribution { padding-left: 18px; }
+
+  .p-phishing, .p-email { grid-column: span 12; }
+  .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cert-card.cert-extra { grid-column: span 2; }
+
+  .edu-card { grid-template-columns: auto minmax(0, 1fr); }
+  .edu-stats { grid-column: 1 / -1; }
+}
+
+@media (max-width: 860px) {
+  .featured-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cap:nth-child(2) { border-right: 0; }
+  .cap:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+
+  .lab-flow { grid-template-columns: minmax(0, 1fr); }
+  .lab-link { flex-direction: row; width: 100%; height: 50px; padding: 0; gap: 12px; }
+  .link-track { width: 2px; height: 100%; min-height: 30px; background: linear-gradient(180deg, rgba(148, 163, 184, 0.16), rgba(148, 163, 184, 0.32)); }
+  .link-track::before {
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    animation-name: travelY;
+  }
+  .link-track::after {
+    top: auto; right: auto; bottom: -1px; left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+  @keyframes travelY {
+    0% { top: 0; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: calc(100% - 6px); opacity: 0; }
+  }
+  .link-label { max-width: 120px; text-align: right; white-space: normal; }
+
+  .p-attendance { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .scan-frame { max-width: 440px; }
+
+  .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .wrap { padding-inline: 22px; }
+  .skill-card, .skill-card.skill-wide { grid-column: span 12; }
+
+  .timeline::before { left: 6px; top: 22px; bottom: 22px; }
+  .t-item { grid-template-columns: minmax(0, 1fr); padding-left: 34px; position: relative; }
+  .t-date { padding: 0 0 8px; text-align: left; padding-top: 2px; }
+  .t-date .t-now { display: inline; margin-left: 6px; }
+  .t-marker { display: none; }
+  .t-item::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 4px;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+    z-index: 1;
+  }
+  .t-item.is-current::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 0 16px var(--accent-shadow); }
+  .t-card { padding: 20px 20px; }
+
+  .facts-stack { grid-template-columns: minmax(0, 1fr); }
+  .cert-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 620px) {
+  html { scroll-padding-top: 80px; }
+  .wrap { padding-inline: 20px; }
+  .nav-shell { height: 64px; gap: 8px; }
+  .brand { font-size: 0.86rem; gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+  .header-cv { display: none; }
+  .mobile-nav { padding-inline: 18px; }
+  .hero { padding-top: 44px; }
+  .hero h1 { margin-top: 18px; }
+  .hero-cta .btn { flex: 1 1 auto; }
+  .portrait-shell { width: min(100%, 320px); }
+  .float-status { top: 12px; left: 4px; }
+  .float-stack { bottom: 16px; right: 4px; }
+  .portrait-caption { display: none; }
+  .float-text strong { font-size: 0.72rem; }
+  .float-text span { font-size: 0.54rem; }
+  .float-card { padding: 8px 10px; gap: 8px; border-radius: 12px; }
+  .float-icon { width: 28px; height: 28px; }
+
+  .about-pillars { grid-template-columns: minmax(0, 1fr); }
+  .featured-head { padding: 22px 20px 0; }
+  .lab-diagram { padding: 20px 20px 22px; }
+  .lab-panel { padding: 15px 14px 14px; }
+  .featured-caps { grid-template-columns: minmax(0, 1fr); }
+  .cap { border-right: 0; border-bottom: 1px solid var(--line); }
+  .cap:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .cap:last-child { border-bottom: 0; }
+  .project-card { padding: 22px 20px; }
+  .metrics { gap: 6px; }
+  .metric { padding: 11px 10px 10px; }
+  .metric span { font-size: 0.62rem; }
+  .capabilities.cols-2 { grid-template-columns: minmax(0, 1fr); }
+  .project-type { font-size: 0.55rem; }
+
+  .edu-card { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .edu-icon { width: 48px; height: 48px; border-radius: 14px; }
+  .edu-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .edu-stat { min-width: 0; padding: 10px 10px; }
+  .edu-stat strong { font-size: 0.86rem; white-space: normal; }
+  .edu-stat span { font-size: 0.6rem; }
+  .extra-list { grid-template-columns: minmax(0, 1fr); }
+
+  .contact-card { border-radius: 22px; padding: 34px 18px 24px; }
+  .contact-actions { flex-direction: column; align-items: stretch; }
+  .contact-actions .btn { width: 100%; }
+  .contact-links { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 20px; }
+}
+
+@media (max-width: 400px) {
+  .brand-name span { display: none; }
+  .float-stack { display: none; }
+  .hero-socials { gap: 2px 4px; }
+  .hero-socials a { padding: 6px 8px; font-size: 0.75rem; }
+  .signal-strip { padding: 16px 0; }
+  .hero-visual { padding-inline: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .float-card, .hero-visual::after, .scan-line { animation: none !important; }
+  .link-track::before { display: none; }
+}
+
+/* ---------- photos added with his images ---------- */
+.photo-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  max-width: 700px;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 26px);
+  margin: 0 0 20px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.photo-card > * { position: relative; z-index: 1; }
+.photo-card img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.photo-card figcaption { font-size: 0.8rem; line-height: 1.6; color: var(--muted); }
+.photo-card figcaption strong {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.t-card--photo { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 24px; align-items: start; }
+.t-photo { margin: 0; }
+.t-photo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.t-photo figcaption { margin-top: 8px; font-size: 0.7rem; line-height: 1.5; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .t-card--photo { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .t-photo { max-width: 200px; }
+}
+@media (max-width: 560px) {
+  .photo-card { grid-template-columns: 120px minmax(0, 1fr); }
+  .t-photo { max-width: 170px; }
+}
+</style>
+</head>
+<body>
+<!-- icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5V15m0 0 4.5-4.5M12 15l-4.5-4.5M4.5 19.5h15"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.3c0 4.3 2.9 8.1 7 9.4 4.1-1.3 7-5.1 7-9.4V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.3 10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.4L19 7.5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="5"/><path d="m8.7 13-1.4 7.5L12 18l4.7 2.5-1.4-7.5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H13a3.5 3.5 0 0 0 3.5-3.5V8.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.4 5 8.2 4.5 5 4.5v13c3.2 0 5.4.5 7 2 1.6-1.5 3.8-2 7-2v-13c-3.2 0-5.4.5-7 2Zm0 0v13"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h3.5l2.5-7 5 14 2.5-7H21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.8-9 4.8-9-4.8L12 3Z"/><path d="m3 12.2 9 4.8 9-4.8"/><path d="m3 16.6 9 4.8 9-4.8"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx="0.6"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.6 16.9M12 11.5l5.4 5.4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 9.5 3 2.7-3 2.8M12.5 15H17"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5"/><path d="M4 12h16"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-graduation" viewBox="0 0 24 24"><path d="m2.5 9 9.5-5 9.5 5L12 14 2.5 9Z"/><path d="M6.5 11.5V16c3.3 2.2 7.7 2.2 11 0v-4.5M21.5 9v5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.8-3.6 3.7-5.6 7.2-5.6s6.4 2 7.2 5.6"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+  <symbol id="i-medium" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75S24 8.83 24 12z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap nav-shell">
+    <a class="brand" href="#home" aria-label="Abdelrahman Ali Abas, back to top">
+      <span class="brand-mark" aria-hidden="true">AA</span>
+      <span class="brand-name">Abdelrahman <span>Ali Abas</span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <a class="nav-link is-active" href="#home" aria-current="location">Home</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#experience">Experience</a>
+      <a class="nav-link" href="#certifications">Certifications</a>
+      <a class="nav-link" href="#contact">Contact</a>
     </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm header-cv" href="Abdelrahman_Ali_Abas_CV.pdf" download="Abdelrahman_Ali_Abas_CV.pdf" type="application/pdf">
+        Download CV
+        <svg class="icon icon-dl" aria-hidden="true"><use href="#i-download"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation menu">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
   </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <a class="m-link is-active" href="#home">Home <span class="m-num">00</span></a>
+    <a class="m-link" href="#about">About <span class="m-num">01</span></a>
+    <a class="m-link" href="#projects">Projects <span class="m-num">02</span></a>
+    <a class="m-link" href="#skills">Skills <span class="m-num">03</span></a>
+    <a class="m-link" href="#experience">Experience <span class="m-num">04</span></a>
+    <a class="m-link" href="#certifications">Certifications <span class="m-num">05</span></a>
+    <a class="m-link" href="#contact">Contact <span class="m-num">06</span></a>
+    <a class="btn btn-primary btn-block" href="Abdelrahman_Ali_Abas_CV.pdf" download="Abdelrahman_Ali_Abas_CV.pdf" type="application/pdf">
+      Download CV <svg class="icon icon-dl" aria-hidden="true"><use href="#i-download"/></svg>
+    </a>
+    <div class="m-socials">
+      <a href="https://linkedin.com/in/abdelrahman-ali-303a712a5" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://medium.com/@az1004315" target="_blank" rel="noopener noreferrer">Medium</a>
+      <a href="mailto:abdelrahmanaliabas@gmail.com">Email</a>
+    </div>
+  </nav>
 </header>
 
-<main>
+<main id="main">
 
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-text">
-        <p class="eyebrow">Junior SOC Analyst · Cairo, Egypt</p>
-        <h1>Abdelrahman<br>Ali Abas</h1>
-        <p class="positioning">Detection, triage and incident response.</p>
-        <p class="availability"><span class="dot" aria-hidden="true"></span>Open to junior SOC analyst roles</p>
-        <div class="actions">
-          <a class="btn" href="mailto:abdelrahmanaliabas@gmail.com">Email me</a>
-          <a class="link" href="https://github.com/3BS5030" target="_blank" rel="noopener">GitHub</a>
-          <a class="link" href="https://linkedin.com/in/abdelrahman-ali-303a712a5" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="link" href="https://medium.com/@az1004315" target="_blank" rel="noopener">Medium</a>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Open to SOC Opportunities</p>
+
+        <h1 id="hero-title">Abdelrahman <span class="grad">Ali Abas</span></h1>
+
+        <p class="hero-headline">Turning raw telemetry into <strong>defensible detection.</strong></p>
+
+        <p class="hero-role">Junior SOC Analyst · Security Operations · Threat Hunting &amp; Incident Response</p>
+
+        <p class="hero-lede">
+          I investigate alerts from first signal to root cause — triaging in Splunk and QRadar,
+          analyzing memory and network evidence, and documenting findings clearly. I'm currently
+          building a home SOC lab that pairs MITRE Caldera adversary emulation with Sysmon
+          telemetry and Splunk detections.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="Abdelrahman_Ali_Abas_CV.pdf" download="Abdelrahman_Ali_Abas_CV.pdf" type="application/pdf">
+            Download CV <svg class="icon icon-dl" aria-hidden="true"><use href="#i-download"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#projects">
+            Explore My Work <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
         </div>
+
+        <ul class="hero-socials" aria-label="Social profiles and email">
+          <li>
+            <a href="https://linkedin.com/in/abdelrahman-ali-303a712a5" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in new tab)">
+              <svg class="icon icon-fill" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in new tab)">
+              <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"/></svg> GitHub
+            </a>
+          </li>
+          <li>
+            <a href="https://medium.com/@az1004315" target="_blank" rel="noopener noreferrer" aria-label="Medium profile (opens in new tab)">
+              <svg class="icon icon-fill" aria-hidden="true"><use href="#i-medium"/></svg> Medium
+            </a>
+          </li>
+          <li>
+            <a href="mailto:abdelrahmanaliabas@gmail.com" aria-label="Send an email">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email
+            </a>
+          </li>
+        </ul>
       </div>
-      <div class="portrait">
-        <img src="portrait.jpg" width="340" height="425" alt="Abdelrahman Ali Abas">
+
+      <div class="hero-visual">
+        <div class="float-card float-status" aria-hidden="true">
+          <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+          <span class="float-text">
+            <strong>Detection Engineering</strong>
+            <span>Threat Hunting · IR</span>
+          </span>
+        </div>
+
+        <div class="portrait-shell">
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+          <div class="portrait-media">
+            <img src="assets/portrait.jpg" width="340" height="425" alt="Abdelrahman Ali Abas at his graduation, holding his project plaque" fetchpriority="high" decoding="async">
+          </div>
+          <span class="portrait-caption" aria-hidden="true">Cairo, Egypt</span>
+        </div>
+
+        <div class="float-card float-stack" aria-hidden="true">
+          <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+          <span class="float-text">
+            <strong>Splunk · Sysmon</strong>
+            <span>SIEM · Telemetry</span>
+          </span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="about" class="section about">
-    <div class="wrap">
-      <h2>About</h2>
-      <!-- image slot: <figure class="media"><img src="about.jpg" width="1200" height="800" alt=""><figcaption>Caption</figcaption></figure> -->
-      <p class="about-text">Computer science graduate, now training in threat hunting at NTI.</p>
+  <!-- ================= TOOLKIT RAIL ================= -->
+  <div class="signal-strip" aria-label="Core toolkit">
+    <div class="wrap signal-inner">
+      <span class="signal-label">Core Toolkit</span>
+      <ul class="signal-list">
+        <li>Splunk Enterprise</li>
+        <li>IBM QRadar</li>
+        <li>FortiSIEM</li>
+        <li>FortiAnalyzer</li>
+        <li>ELK Stack</li>
+        <li>Wireshark</li>
+        <li>Snort</li>
+        <li>Volatility</li>
+        <li>Sysmon</li>
+        <li>MITRE Caldera</li>
+      </ul>
     </div>
-  </section>
+  </div>
 
-  <section id="work" class="band">
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
-      <h2>Featured work</h2>
-      <!-- image slot: <figure class="media"><img src="work.jpg" width="1200" height="800" alt=""><figcaption>Caption</figcaption></figure> -->
-      <div class="cards">
+      <header class="section-head" data-reveal>
+        <p class="section-kicker"><b>01</b> About</p>
+        <h2 class="section-title" id="about-title">From building interfaces to <span class="grad">defending them.</span></h2>
+      </header>
 
-        <a class="card" href="https://github.com/3BS5030/Home-SOC-Lab-Caldera-Sysmon-Splunk" target="_blank" rel="noopener">
-          <div class="card-head">
-            <h3>Home SOC Lab</h3>
-            <span class="arrow" aria-hidden="true">↗</span>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="lead" data-reveal>
+            I'm a Computer Science and Artificial Intelligence graduate from Helwan University,
+            focused on security operations, threat hunting, and incident response.
+          </p>
+          <p data-reveal style="--reveal-delay: 60ms">
+            My path into cybersecurity started in software. I built full-stack applications with
+            Next.js and Prisma and taught React.js — and that foundation still shapes how I work in
+            security. I like understanding how a system is built, how it can break, and how to prove
+            what happened with evidence.
+          </p>
+          <p data-reveal style="--reveal-delay: 110ms">
+            Today I work across the SOC workflow: monitoring and triaging alerts in Splunk and QRadar,
+            analyzing logs and network traffic, examining memory dumps with Volatility, and writing up
+            investigations in a way a team can act on. I built a home SOC lab that connects MITRE
+            Caldera adversary emulation to Sysmon telemetry and Splunk detection searches, and I'm
+            continuing to develop through the NTI SecOps track and hands-on labs.
+          </p>
+          <p data-reveal style="--reveal-delay: 160ms">
+            I'm looking for a junior SOC analyst role where I can keep learning from real incidents
+            and contribute to a team's detection coverage.
+          </p>
+
+          <div class="about-pillars" data-reveal style="--reveal-delay: 120ms">
+            <div class="pillar">
+              <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <div>
+                <h3>Security monitoring &amp; triage</h3>
+                <p>Alert triage, log analysis, and SIEM monitoring across Splunk, QRadar, FortiSIEM, and ELK.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+              <div>
+                <h3>Threat hunting &amp; detection</h3>
+                <p>MITRE ATT&amp;CK-aligned hypotheses, Sigma-based detection engineering, and adversary emulation.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+              <div>
+                <h3>Incident investigation</h3>
+                <p>Network, memory, malware, and phishing analysis — with clear evidence handling and reporting.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+              <div>
+                <h3>Software engineering foundation</h3>
+                <p>Full-stack development and mentoring experience that shape how I read systems and explain findings.</p>
+              </div>
+            </div>
           </div>
-          <p class="card-line">Caldera emulates the attack, Sysmon records it, Splunk catches it.</p>
-          <ul class="chips">
-            <li>Splunk</li><li>Sysmon</li><li>Caldera</li><li>SPL</li>
-          </ul>
-        </a>
+        </div>
 
-        <a class="card" href="https://github.com/3BS5030/Threat_Hunting_project" target="_blank" rel="noopener">
-          <div class="card-head">
-            <h3>Threat Hunting Dashboard</h3>
-            <span class="status">In progress</span>
+        <aside class="facts-stack" aria-label="Quick facts and current focus">
+          <div class="fact-card spotlight" data-reveal>
+            <h3 class="mono-label">At a Glance</h3>
+            <dl>
+              <div class="fact-row">
+                <dt>Based in</dt>
+                <dd>Cairo, Egypt</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Education</dt>
+                <dd>B.Sc. Computer Science &amp; AI — Helwan University</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Standing</dt>
+                <dd>GPA 3.43 / 4.00 · Excellent with Honors</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Graduation project</dt>
+                <dd>A+ — AI-Powered Phishing URL Detection</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Focus</dt>
+                <dd>SOC Operations · Threat Hunting · Incident Response</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Languages</dt>
+                <dd>Arabic (Native) · English (Intermediate) · French (Basic)</dd>
+              </div>
+            </dl>
           </div>
-          <p class="card-line">Host evidence over SSH, rule and baseline checks, ATT&amp;CK Navigator export.</p>
-          <ul class="chips">
-            <li>Python</li><li>SSH</li><li>ATT&amp;CK</li>
-          </ul>
-        </a>
 
-        <a class="card" href="https://github.com/3BS5030/Email-Header-Anlayzer" target="_blank" rel="noopener">
-          <div class="card-head">
-            <h3>Email Header Analyzer</h3>
-            <span class="arrow" aria-hidden="true">↗</span>
+          <div class="now-card" data-reveal style="--reveal-delay: 90ms">
+            <div class="now-head">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="mono-label">Currently</span>
+            </div>
+            <ul class="now-list">
+              <li>
+                <strong>NTI SecOps Track</strong>
+                <span>Threat Hunting &amp; Incident Response · Oct 2026 – Present</span>
+              </li>
+              <li>
+                <strong>Netpoint</strong>
+                <span>Front-End React.js Instructor · ongoing</span>
+              </li>
+              <li>
+                <strong>Hack The Box Academy</strong>
+                <span>Defensive Security Learning Path · in progress</span>
+              </li>
+            </ul>
           </div>
-          <p class="card-line">Offline SPF, DKIM and DMARC triage with Received-chain evidence export.</p>
-          <ul class="chips">
-            <li>Python</li><li>Tkinter</li><li>Email forensics</li>
-          </ul>
-        </a>
-
-        <a class="card" href="https://github.com/3BS5030/wiresharkQuery-Optimizer" target="_blank" rel="noopener">
-          <div class="card-head">
-            <h3>SIEM Network Analyzer</h3>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="card-line">QRadar-style packet analysis over tshark, with filter builder and charts.</p>
-          <ul class="chips">
-            <li>Python</li><li>PyQt6</li><li>tshark</li>
-          </ul>
-        </a>
-
+        </aside>
       </div>
     </div>
   </section>
 
-  <section id="skills" class="section">
+  <!-- ================= PROJECTS ================= -->
+  <section class="section section-projects" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
-      <h2>Skills</h2>
-      <!-- image slot: <figure class="media"><img src="skills.jpg" width="1200" height="800" alt=""><figcaption>Caption</figcaption></figure> -->
-      <div class="skills">
-        <div class="skill-group">
-          <h3>SOC operations</h3>
-          <ul class="chips">
-            <li>Alert triage</li><li>Incident investigation</li><li>Threat hunting</li>
-            <li>Log analysis</li><li>MITRE ATT&amp;CK</li><li>Detection engineering</li>
-          </ul>
+      <header class="section-head" data-reveal>
+        <p class="section-kicker"><b>02</b> Projects</p>
+        <h2 class="section-title" id="projects-title">Work that shows <span class="grad">how I think.</span></h2>
+        <p class="section-lede">
+          A home SOC lab, a machine-learning graduation project, and security tooling — each one
+          built to answer a real question about detection, investigation, or evidence.
+        </p>
+      </header>
+
+      <!-- Featured: Home SOC Lab -->
+      <article class="featured spotlight" data-reveal aria-labelledby="p-lab-title">
+        <div class="featured-head">
+          <div class="featured-intro">
+            <div class="featured-badges">
+              <span class="chip chip-accent">Featured Project</span>
+              <span class="chip">Home SOC Lab</span>
+            </div>
+            <h3 id="p-lab-title">Home SOC Lab — Red Team Automation &amp; Blue Team Detection</h3>
+            <p class="project-desc">
+              A self-built SOC environment that connects adversary emulation to blue team detection.
+              MITRE Caldera on Kali Linux runs controlled, ATT&amp;CK-aligned activity against a
+              Windows 10 endpoint instrumented with Sysmon and the Splunk Universal Forwarder,
+              forwarding endpoint telemetry to Splunk Enterprise on Ubuntu for detection, alerting,
+              and investigation.
+            </p>
+            <div class="featured-tech" aria-label="Technologies used">
+              <span class="chip">Kali Linux</span>
+              <span class="chip">MITRE Caldera</span>
+              <span class="chip">Windows 10</span>
+              <span class="chip">Sysmon</span>
+              <span class="chip">Splunk Universal Forwarder</span>
+              <span class="chip">Ubuntu</span>
+              <span class="chip">Splunk Enterprise</span>
+              <span class="chip">SPL</span>
+              <span class="chip">MITRE ATT&amp;CK</span>
+            </div>
+          </div>
+
+          <div class="contribution">
+            <h4>My Contribution</h4>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Designed and built the three-machine lab across Kali, Windows 10, and Ubuntu.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Configured Sysmon and the Splunk Universal Forwarder to collect and ship endpoint telemetry.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Wrote SPL detection searches, alerts, and monitoring dashboards in Splunk Enterprise.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Used Caldera to emulate ATT&amp;CK-aligned behaviour, then investigated the resulting alerts.</li>
+            </ul>
+          </div>
         </div>
-        <div class="skill-group">
-          <h3>Tooling</h3>
-          <ul class="chips">
-            <li>Splunk (SPL)</li><li>ELK</li><li>QRadar</li><li>Wireshark</li>
-            <li>Snort</li><li>Volatility</li><li>Sysmon</li><li>Caldera</li><li>Nmap</li>
-          </ul>
+
+        <div class="lab-diagram">
+          <div class="lab-panel">
+            <div class="lab-top">
+              <span class="lab-title">
+                <span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>home-soc-lab / architecture</span>
+              </span>
+              <span class="lab-status">Controlled lab environment</span>
+            </div>
+
+            <div class="lab-flow" role="img" aria-label="Architecture diagram: Kali Linux running MITRE Caldera executes simulated activity on a Windows 10 endpoint with Sysmon and Splunk Universal Forwarder, which forwards logs to Splunk Enterprise on Ubuntu Linux for SPL detections, alerts, and dashboards.">
+              <div class="lab-node node-attacker">
+                <div class="node-top">
+                  <span class="node-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+                  <span class="node-kicker">Adversary Emulation</span>
+                </div>
+                <h4>Kali Linux</h4>
+                <p class="node-sub">MITRE Caldera</p>
+                <ul class="node-list">
+                  <li>Controlled adversary emulation</li>
+                  <li>ATT&amp;CK-aligned activity</li>
+                </ul>
+              </div>
+
+              <div class="lab-link" aria-hidden="true">
+                <span class="link-label">Simulated activity</span>
+                <span class="link-track"></span>
+              </div>
+
+              <div class="lab-node node-endpoint">
+                <div class="node-top">
+                  <span class="node-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+                  <span class="node-kicker">Target Endpoint</span>
+                </div>
+                <h4>Windows 10</h4>
+                <p class="node-sub">Sysmon · Splunk Universal Forwarder</p>
+                <ul class="node-list">
+                  <li>Process &amp; endpoint telemetry</li>
+                  <li>Log forwarding to the SIEM</li>
+                </ul>
+              </div>
+
+              <div class="lab-link delay" aria-hidden="true">
+                <span class="link-label">Log forwarding</span>
+                <span class="link-track"></span>
+              </div>
+
+              <div class="lab-node node-siem">
+                <div class="node-top">
+                  <span class="node-icon"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></span>
+                  <span class="node-kicker">SIEM &amp; Detection</span>
+                </div>
+                <h4>Ubuntu Linux</h4>
+                <p class="node-sub">Splunk Enterprise</p>
+                <ul class="node-list">
+                  <li>SPL searches, alerts &amp; dashboards</li>
+                  <li>Investigation &amp; threat hunting</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lab-pipeline" aria-label="Detection pipeline">
+              <span>Adversary emulation</span><span class="pipe-arrow" aria-hidden="true">→</span>
+              <span>Sysmon telemetry</span><span class="pipe-arrow" aria-hidden="true">→</span>
+              <span>Universal Forwarder</span><span class="pipe-arrow" aria-hidden="true">→</span>
+              <span>Splunk indexing</span><span class="pipe-arrow" aria-hidden="true">→</span>
+              <span>SPL detection</span><span class="pipe-arrow" aria-hidden="true">→</span>
+              <span>Alert triage &amp; hunting</span>
+            </div>
+          </div>
         </div>
-        <div class="skill-group">
-          <h3>Systems</h3>
-          <ul class="chips">
-            <li>Windows 10</li><li>Linux (Ubuntu, Kali)</li><li>Active Directory</li>
-            <li>TCP/IP</li><li>DNS</li><li>Kerberos</li><li>SSH</li>
-          </ul>
+
+        <div class="featured-caps">
+          <div class="cap">
+            <span class="cap-num">01</span>
+            <h4>Adversary emulation</h4>
+            <p>Controlled MITRE ATT&amp;CK-aligned activity generated with MITRE Caldera.</p>
+          </div>
+          <div class="cap">
+            <span class="cap-num">02</span>
+            <h4>Telemetry collection</h4>
+            <p>Sysmon endpoint events shipped to Splunk through the Universal Forwarder.</p>
+          </div>
+          <div class="cap">
+            <span class="cap-num">03</span>
+            <h4>Detection engineering</h4>
+            <p>SPL searches, alerts, and monitoring dashboards built over the collected telemetry.</p>
+          </div>
+          <div class="cap">
+            <span class="cap-num">04</span>
+            <h4>Hunting &amp; investigation</h4>
+            <p>Alert-driven investigation and documentation across the lab environment.</p>
+          </div>
         </div>
+      </article>
+
+      <!-- Supporting projects -->
+      <div class="project-grid">
+
+        <article class="project-card p-phishing spotlight" data-reveal aria-labelledby="p-phish-title">
+          <div class="project-inner">
+            <div class="project-top">
+              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+              <span class="project-type">Graduation Project · 2026</span>
+            </div>
+            <h3 id="p-phish-title">AI-Powered Phishing URL Detection System</h3>
+            <p class="project-desc">
+              A machine-learning system that classifies URLs as phishing or malicious. I processed a
+              63,000+ record URL dataset, engineered features to improve classification, and trained
+              four machine-learning models, then integrated the detector through an ASP.NET Core
+              application.
+            </p>
+
+            <div class="metrics" role="list" aria-label="Project highlights">
+              <div class="metric" role="listitem">
+                <strong>4</strong>
+                <span>machine learning models</span>
+              </div>
+              <div class="metric" role="listitem">
+                <strong>63,000+</strong>
+                <span>URL records processed</span>
+              </div>
+              <div class="metric highlight" role="listitem">
+                <strong>98%</strong>
+                <span>reported accuracy</span>
+              </div>
+            </div>
+            <p class="metric-note">Graduation project grade A+ · accuracy as reported for the project.</p>
+
+            <span class="mini-label">What I Built</span>
+            <ul class="capabilities">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Trained four machine-learning models for phishing and malicious URL detection.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Processed 63,000+ URL records and engineered features for threat classification.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Integrated the detection system with an ASP.NET Core application.</li>
+            </ul>
+
+            <div class="project-foot">
+              <div class="tech-row" aria-label="Technologies used">
+                <span class="chip">Python</span>
+                <span class="chip">Machine Learning</span>
+                <span class="chip">ASP.NET Core</span>
+              </div>
+              <a class="project-link" href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="More projects on Abdelrahman's GitHub profile (opens in new tab)">
+                More on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card p-email spotlight" data-reveal style="--reveal-delay: 80ms" aria-labelledby="p-email-title">
+          <div class="project-inner">
+            <div class="project-top">
+              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <span class="project-type">Security Tooling · Python</span>
+            </div>
+            <h3 id="p-email-title">Email Header Analyzer</h3>
+            <p class="project-desc">
+              An offline Python tool for investigating email headers. It analyzes SPF, DKIM, and
+              DMARC results, inspects Received chains, reviews attachments and URLs, and extracts
+              security indicators. A dedicated view surfaces suspicious indicators for review.
+            </p>
+
+            <div class="terminal" aria-hidden="true">
+              <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span> email_header_analyzer</div>
+              <p class="term-line"><span class="prompt">$</span>analyze --header message.eml</p>
+              <p class="term-out">SPF · DKIM · DMARC</p>
+              <p class="term-out">Received chain inspection</p>
+              <p class="term-out">Attachments &amp; URL review</p>
+              <p class="term-out">IOC extraction</p>
+              <p class="term-line"><span class="prompt">$</span>export --format <b>json</b> | <b>txt</b></p>
+            </div>
+
+            <span class="mini-label">Capabilities</span>
+            <ul class="capabilities">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> SPF, DKIM, and DMARC analysis with Received-chain inspection.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Attachment and URL review, plus IOC extraction.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Investigation evidence exported as JSON and plain text.</li>
+            </ul>
+
+            <div class="project-foot">
+              <div class="tech-row" aria-label="Technologies used">
+                <span class="chip">Python</span>
+                <span class="chip">Email Security</span>
+                <span class="chip">SPF / DKIM / DMARC</span>
+                <span class="chip">IOC Extraction</span>
+              </div>
+              <a class="project-link" href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="More projects on Abdelrahman's GitHub profile (opens in new tab)">
+                More on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card p-attendance spotlight" data-reveal aria-labelledby="p-attend-title">
+          <div class="project-inner">
+            <div class="project-top">
+              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
+              <span class="project-type">Full-Stack Application · React &amp; .NET Core</span>
+            </div>
+            <h3 id="p-attend-title">Attendance System with Face Recognition</h3>
+            <p class="project-desc">
+              An attendance system that identifies people by face and records attendance
+              automatically. It includes face-movement liveness verification to confirm a real person
+              is present and help prevent spoofing, with a secure React front end and .NET Core API
+              backend.
+            </p>
+
+            <span class="mini-label">What I Built</span>
+            <ul class="capabilities cols-2">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Face recognition for identification and automatic attendance recording.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Liveness verification based on face movement to deter spoofing.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> React interface for the attendance workflow.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> .NET Core API backend with secure integration between layers.</li>
+            </ul>
+
+            <div class="project-foot">
+              <div class="tech-row" aria-label="Technologies used">
+                <span class="chip">React</span>
+                <span class="chip">.NET Core API</span>
+                <span class="chip">Face Recognition</span>
+                <span class="chip">Liveness Detection</span>
+              </div>
+              <a class="project-link" href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="More projects on Abdelrahman's GitHub profile (opens in new tab)">
+                More on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="scan-frame" aria-hidden="true">
+            <span class="scan-chip">Liveness Check</span>
+            <span class="scan-chip bottom">Face Movement Verification</span>
+            <span class="scan-corner tl"></span>
+            <span class="scan-corner tr"></span>
+            <span class="scan-corner bl"></span>
+            <span class="scan-corner br"></span>
+            <span class="scan-face"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+            <span class="scan-line"></span>
+          </div>
+        </article>
       </div>
-      <p class="also">Python, Bash, SQL, KQL, C#, ASP.NET Core, Git.</p>
+
+      <p class="projects-note" data-reveal>
+        <a href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer">
+          More code and experiments on GitHub
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+        </a>
+      </p>
     </div>
   </section>
 
-  <section id="experience" class="section">
+  <!-- ================= SKILLS ================= -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
-      <h2>Experience</h2>
-      <!-- image slot: <figure class="media"><img src="experience.jpg" width="1200" height="800" alt=""><figcaption>Caption</figcaption></figure> -->
+      <header class="section-head" data-reveal>
+        <p class="section-kicker"><b>03</b> Skills</p>
+        <h2 class="section-title" id="skills-title">A toolkit built for the <span class="grad">SOC floor.</span></h2>
+        <p class="section-lede">
+          Grouped by where each skill is used — from alert triage and log analysis to memory
+          forensics, traffic analysis, and the scripting that ties it together.
+        </p>
+      </header>
+
+      <div class="skills-grid">
+        <div class="skill-card spotlight" data-reveal>
+          <div class="skill-head">
+            <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></span>
+            <div>
+              <h3>SOC Operations</h3>
+              <p class="skill-sub">Monitoring, triage &amp; response</p>
+            </div>
+            <span class="skill-count" aria-hidden="true">09</span>
+          </div>
+          <ul class="skill-tags" aria-label="SOC Operations skills">
+            <li class="tag">Alert Triage</li>
+            <li class="tag">Incident Investigation</li>
+            <li class="tag">SIEM Monitoring</li>
+            <li class="tag">Log Analysis</li>
+            <li class="tag">Threat Hunting</li>
+            <li class="tag">Incident Response</li>
+            <li class="tag">MITRE ATT&amp;CK</li>
+            <li class="tag">Detection Engineering</li>
+            <li class="tag">IOC Analysis</li>
+          </ul>
+        </div>
+
+        <div class="skill-card spotlight" data-reveal style="--reveal-delay: 80ms">
+          <div class="skill-head">
+            <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <div>
+              <h3>SIEM &amp; Security Tools</h3>
+              <p class="skill-sub">Platforms used hands-on</p>
+            </div>
+            <span class="skill-count" aria-hidden="true">12</span>
+          </div>
+          <ul class="skill-tags" aria-label="SIEM and security tools">
+            <li class="tag tag-tool">Splunk Enterprise</li>
+            <li class="tag tag-tool">Splunk Universal Forwarder</li>
+            <li class="tag tag-tool">IBM QRadar</li>
+            <li class="tag tag-tool">FortiSIEM</li>
+            <li class="tag tag-tool">FortiAnalyzer</li>
+            <li class="tag tag-tool">ELK Stack</li>
+            <li class="tag tag-tool">Wireshark</li>
+            <li class="tag tag-tool">Snort</li>
+            <li class="tag tag-tool">Volatility 2/3</li>
+            <li class="tag tag-tool">MITRE Caldera</li>
+            <li class="tag tag-tool">Sysmon</li>
+            <li class="tag tag-tool">Nmap</li>
+          </ul>
+        </div>
+
+        <div class="skill-card spotlight" data-reveal>
+          <div class="skill-head">
+            <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <div>
+              <h3>Security Analysis</h3>
+              <p class="skill-sub">Evidence-led investigation</p>
+            </div>
+            <span class="skill-count" aria-hidden="true">06</span>
+          </div>
+          <ul class="skill-tags" aria-label="Security analysis skills">
+            <li class="tag">Network Traffic Analysis</li>
+            <li class="tag">PCAP Analysis</li>
+            <li class="tag">Memory Forensics</li>
+            <li class="tag">Malware Analysis</li>
+            <li class="tag">Phishing Analysis</li>
+            <li class="tag">Cyber Threat Intelligence</li>
+          </ul>
+        </div>
+
+        <div class="skill-card spotlight" data-reveal style="--reveal-delay: 80ms">
+          <div class="skill-head">
+            <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg></span>
+            <div>
+              <h3>Systems &amp; Networking</h3>
+              <p class="skill-sub">Environment fundamentals</p>
+            </div>
+            <span class="skill-count" aria-hidden="true">09</span>
+          </div>
+          <ul class="skill-tags" aria-label="Systems and networking skills">
+            <li class="tag">Windows</li>
+            <li class="tag">Linux</li>
+            <li class="tag">Active Directory</li>
+            <li class="tag">TCP/IP</li>
+            <li class="tag">DNS</li>
+            <li class="tag">Kerberos</li>
+            <li class="tag">LDAP</li>
+            <li class="tag">NTLM</li>
+            <li class="tag">RDP</li>
+          </ul>
+        </div>
+
+        <div class="skill-card skill-wide spotlight" data-reveal>
+          <div class="skill-head">
+            <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+            <div>
+              <h3>Additional Technical Skills</h3>
+              <p class="skill-sub">Scripting, queries &amp; development</p>
+            </div>
+            <span class="skill-count" aria-hidden="true">08</span>
+          </div>
+          <ul class="skill-tags" aria-label="Additional technical skills">
+            <li class="tag tag-tool">Python</li>
+            <li class="tag tag-tool">Bash</li>
+            <li class="tag tag-tool">SQL</li>
+            <li class="tag tag-tool">KQL</li>
+            <li class="tag tag-tool">C#</li>
+            <li class="tag tag-tool">ASP.NET Core</li>
+            <li class="tag tag-tool">Git</li>
+            <li class="tag tag-tool">GitHub</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="skills-note" data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span>No percentage bars — these skills are demonstrated through the SOC lab, security tooling, and project work above.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="section-kicker"><b>04</b> Experience</p>
+        <h2 class="section-title" id="experience-title">Where I've put the toolkit <span class="grad">to work.</span></h2>
+        <p class="section-lede">
+          SOC training and internships alongside software engineering and technical instruction —
+          each role adding a different lens on how systems fail and how teams respond.
+        </p>
+      </header>
+
       <ol class="timeline">
-        <li>
-          <span class="dates">2026 – now</span>
-          <div>
-            <h3>SecOps: Threat Hunting &amp; Incident Response</h3>
-            <p class="org">National Telecommunication Institute (NTI), Smart Village</p>
-            <p class="job-line">FortiSIEM, FortiAnalyzer and CTI, plus Python tooling and Sigma detection engineering.</p>
-          </div>
+        <li class="t-item is-current" data-reveal>
+          <div class="t-date">Oct 2026 – Present<span class="t-now">Current</span></div>
+          <div class="t-marker" aria-hidden="true"></div>
+          <article class="t-card spotlight">
+            <div class="t-head">
+              <h3>SecOps: Threat Hunting &amp; Incident Response Track</h3>
+              <span class="chip chip-accent">Current</span>
+            </div>
+            <p class="t-org">National Telecommunication Institute (NTI) <span class="sep">·</span> <span class="t-context">DEY HireReady Initiative · Smart Village</span></p>
+            <ul class="t-points">
+              <li>Hands-on SOC operations training covering SIEM analysis, threat hunting, and incident response using FortiSIEM, FortiAnalyzer, and cyber threat intelligence.</li>
+              <li>Practicing Python for security to build tooling that detects anomalous activity and supports live searches for new adversaries.</li>
+              <li>Working with MITRE ATT&amp;CK, Sigma-based detection engineering, and adversary emulation.</li>
+            </ul>
+            <div class="t-tags" aria-label="Skills gained">
+              <span class="chip">FortiSIEM</span>
+              <span class="chip">FortiAnalyzer</span>
+              <span class="chip">CTI</span>
+              <span class="chip">MITRE ATT&amp;CK</span>
+              <span class="chip">Sigma</span>
+              <span class="chip">Adversary Emulation</span>
+              <span class="chip">Python</span>
+            </div>
+          </article>
         </li>
-        <li>
-          <span class="dates">2026</span>
-          <div>
-            <h3>SOC Intern</h3>
-            <p class="org">Aegistra</p>
-            <p class="job-line">SOC Tier 1 track: a multi-VM lab on Windows 10 and Ubuntu with Splunk, ELK, Snort, Wireshark and Volatility.</p>
-          </div>
+
+        <li class="t-item" data-reveal>
+          <div class="t-date">Sep 2026 – Nov 2026</div>
+          <div class="t-marker" aria-hidden="true"></div>
+          <article class="t-card spotlight">
+            <div class="t-head">
+              <h3>SOC Intern</h3>
+            </div>
+            <p class="t-org">Aegistra <span class="sep">·</span> <span class="t-context">SOC Internship Program · 2.5 months</span></p>
+            <ul class="t-points">
+              <li>Completed an intensive SOC Tier 1 program covering SOC operations, alert triage and incident investigation, phishing and malware analysis, network analysis and IDS, memory forensics, SIEM and log analysis, and CTI.</li>
+              <li>Built and operated a multi-VM lab with Windows 10 and Ubuntu using Wireshark, Snort, Splunk, ELK Stack, and Volatility — applying MITRE ATT&amp;CK to detect, analyze, and respond to realistic incidents.</li>
+            </ul>
+            <div class="t-tags" aria-label="Skills gained">
+              <span class="chip">Splunk</span>
+              <span class="chip">ELK Stack</span>
+              <span class="chip">Wireshark</span>
+              <span class="chip">Snort</span>
+              <span class="chip">Volatility</span>
+              <span class="chip">MITRE ATT&amp;CK</span>
+              <span class="chip">Incident Response</span>
+            </div>
+          </article>
         </li>
-        <li>
-          <span class="dates">2026</span>
-          <div>
-            <h3>Summer Intern, BSS &amp; Enterprise Applications</h3>
-            <p class="org">Telecom Egypt (WE)</p>
-            <p class="job-line">BSS incident handling and networking in a live telecom operation.</p>
-          </div>
+
+        <li class="t-item" data-reveal>
+          <div class="t-date">Sep 2026</div>
+          <div class="t-marker" aria-hidden="true"></div>
+          <article class="t-card spotlight t-card--photo">
+            <div class="t-main">
+              <div class="t-head">
+                <h3>WE Summer Internship</h3>
+              </div>
+              <p class="t-org">Telecom Egypt (WE) <span class="sep">·</span> <span class="t-context">BSS, Enterprise Applications Operation, Management &amp; Networking · Sep 1 – 17, 2026</span></p>
+              <ul class="t-points">
+                <li>Trained on networking concepts and their role in supporting telecom services.</li>
+                <li>Learned how BSS supports customer requests and how failures and incidents are handled in operational systems.</li>
+                <li>Observed how operations teams and daily workflows are organized in a real telecom environment.</li>
+              </ul>
+              <div class="t-tags" aria-label="Skills gained">
+                <span class="chip">Networking</span>
+                <span class="chip">BSS</span>
+                <span class="chip">Enterprise Applications</span>
+                <span class="chip">Operations</span>
+              </div>
+            </div>
+            <figure class="t-photo">
+              <img src="assets/experience.jpg" width="791" height="989" alt="Abdelrahman beside the WE sign at the Telecom Egypt office" loading="lazy" decoding="async">
+              <figcaption>Telecom Egypt (WE) office, September 2026</figcaption>
+            </figure>
+          </article>
         </li>
-        <li>
-          <span class="dates">2025 – 2026</span>
-          <div>
-            <h3>Full-Stack Developer</h3>
-            <p class="org">TOQ, remote</p>
-            <p class="job-line">Next.js and Prisma applications with secure auth and OWASP Top 10 fixes.</p>
-          </div>
+
+        <li class="t-item is-current" data-reveal>
+          <div class="t-date">Apr 2025 – Present<span class="t-now">Current</span></div>
+          <div class="t-marker" aria-hidden="true"></div>
+          <article class="t-card spotlight">
+            <div class="t-head">
+              <h3>Front-End React.js Instructor</h3>
+              <span class="chip chip-accent">Current</span>
+            </div>
+            <p class="t-org">Netpoint</p>
+            <ul class="t-points">
+              <li>Deliver hands-on React.js training and mentor trainees through practical projects.</li>
+            </ul>
+            <div class="t-tags" aria-label="Skills gained">
+              <span class="chip">React.js</span>
+              <span class="chip">Mentoring</span>
+              <span class="chip">Technical Training</span>
+            </div>
+          </article>
         </li>
-        <li>
-          <span class="dates">2025 – now</span>
-          <div>
-            <h3>Front-End React.js Instructor</h3>
-            <p class="org">Netpoint</p>
-            <p class="job-line">Teaching React.js and mentoring trainees on live projects.</p>
-          </div>
+
+        <li class="t-item" data-reveal>
+          <div class="t-date">Jun 2025 – Jun 2026</div>
+          <div class="t-marker" aria-hidden="true"></div>
+          <article class="t-card spotlight">
+            <div class="t-head">
+              <h3>Full-Stack Developer</h3>
+            </div>
+            <p class="t-org">TOQ <span class="sep">·</span> <span class="t-context">Remote · Next.js and Prisma</span></p>
+            <ul class="t-points">
+              <li>Developed full-stack applications with Next.js and Prisma, implementing secure authentication and authorization.</li>
+              <li>Improved application security by addressing OWASP Top 10 vulnerabilities.</li>
+            </ul>
+            <div class="t-tags" aria-label="Skills gained">
+              <span class="chip">Next.js</span>
+              <span class="chip">Prisma</span>
+              <span class="chip">Authentication</span>
+              <span class="chip">OWASP Top 10</span>
+              <span class="chip">Full-Stack</span>
+            </div>
+          </article>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap two-col">
-      <div>
-        <h2>Education</h2>
-        <p class="edu-degree">B.Sc. Computer Science and Artificial Intelligence</p>
-        <p class="org">Helwan University, Giza · 2022 – 2026</p>
-        <p class="job-line">GPA 3.43/4.00, Excellent with Honors. Graduation project: phishing URL detection, four models, grade A+.</p>
-      </div>
-      <div>
-        <h2>Certifications</h2>
-        <ul class="chips">
-          <li>RH124, Red Hat</li><li>CCNA, Netpoint</li><li>CyberOps Associate, Cisco</li>
-          <li>SOC Tier 1, CyberDefenders</li><li>eCIR Prep, Netriders</li>
-          <li>Critical Infrastructure, OPSWAT</li><li>HTB Defensive, in progress</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section contact">
+  <!-- ================= EDUCATION & CERTIFICATIONS ================= -->
+  <section class="section" id="certifications" aria-labelledby="certifications-title">
     <div class="wrap">
-      <h2>Contact</h2>
-      <!-- image slot: <figure class="media"><img src="contact.jpg" width="1200" height="800" alt=""><figcaption>Caption</figcaption></figure> -->
-      <p class="contact-lede">Looking for a junior SOC analyst role in Egypt.</p>
-      <a class="contact-mail" href="mailto:abdelrahmanaliabas@gmail.com">abdelrahmanaliabas@gmail.com</a>
-      <div class="actions">
-        <a class="link" href="https://github.com/3BS5030" target="_blank" rel="noopener">github.com/3BS5030</a>
-        <a class="link" href="https://linkedin.com/in/abdelrahman-ali-303a712a5" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="link" href="https://medium.com/@az1004315" target="_blank" rel="noopener">Medium</a>
+      <header class="section-head" data-reveal>
+        <p class="section-kicker"><b>05</b> Certifications</p>
+        <h2 class="section-title" id="certifications-title">Education &amp; certifications that <span class="grad">back the work.</span></h2>
+      </header>
+
+      <div class="edu-card spotlight" data-reveal>
+        <span class="edu-icon"><svg class="icon" aria-hidden="true"><use href="#i-graduation"/></svg></span>
+        <div class="edu-body">
+          <span class="mono-label">Education</span>
+          <h3>B.Sc. in Computer Science and Artificial Intelligence</h3>
+          <p class="edu-meta"><span>Helwan University</span> · IT Department · Oct 2022 – Jun 2026</p>
+        </div>
+        <div class="edu-stats" aria-label="Academic achievements">
+          <div class="edu-stat highlight">
+            <strong>3.43 / 4.00</strong>
+            <span>GPA</span>
+          </div>
+          <div class="edu-stat">
+            <strong>Excellent with Honors</strong>
+            <span>Academic standing</span>
+          </div>
+          <div class="edu-stat">
+            <strong>A+</strong>
+            <span>Graduation project grade</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="photo-card spotlight" data-reveal>
+        <img src="assets/education.jpg" width="630" height="788" alt="Abdelrahman holding his graduation award at Helwan University" loading="lazy" decoding="async">
+        <figcaption>
+          <strong>Graduation, Helwan University</strong>
+          <span>June 2026 · award presented at the Faculty of Computers and Artificial Intelligence</span>
+        </figcaption>
+      </figure>
+
+      <div class="cert-grid">
+        <div class="cert-card spotlight" data-reveal>
+          <div class="cert-head">
+            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
+            <h3>Certifications</h3>
+            <span class="cert-count" aria-hidden="true">04</span>
+          </div>
+          <ul class="cert-list">
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>Red Hat System Administration I (RH124)</strong>
+                <span>Red Hat · Nov 2026 · 40 training hours</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>Cisco Certified Network Associate (CCNA)</strong>
+                <span>Netpoint · Jul 2026</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>Cisco CyberOps Associate</strong>
+                <span>Cisco · Nov 2026</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>Introduction to Critical Infrastructure Protection</strong>
+                <span>OPSWAT Academy · Aug 2026</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cert-card spotlight" data-reveal style="--reveal-delay: 70ms">
+          <div class="cert-head">
+            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span>
+            <h3>Fortinet Training</h3>
+            <span class="cert-count" aria-hidden="true">02</span>
+          </div>
+          <ul class="cert-list">
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>FortiSIEM</strong>
+                <span>Fortinet · hands-on in the NTI SecOps track</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>FortiAnalyzer</strong>
+                <span>Fortinet · hands-on in the NTI SecOps track</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cert-card spotlight" data-reveal style="--reveal-delay: 140ms">
+          <div class="cert-head">
+            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+            <h3>SOC Training &amp; Tracks</h3>
+            <span class="cert-count" aria-hidden="true">02</span>
+          </div>
+          <ul class="cert-list">
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>SOC Analyst Tier 1 Track</strong>
+                <span>CyberDefenders · 24 labs, 179 questions</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="cert-body">
+                <strong>eCIR Prep — Incident Handling and Response Process</strong>
+                <span>Netriders Academy · May 2026</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cert-card cert-progress spotlight" data-reveal>
+          <div class="cert-head">
+            <span class="cert-head-icon" style="border-color: var(--amber-line); background: var(--amber-soft); color: var(--amber);"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>In Progress</h3>
+            <span class="chip chip-amber" style="margin-left: auto;">Learning</span>
+          </div>
+          <ul class="cert-list">
+            <li class="cert-item">
+              <div class="cert-body">
+                <strong>Hack The Box Academy — Defensive Security Learning Path</strong>
+                <span>Hack The Box Academy</span>
+                <div class="progress" role="progressbar" aria-label="Defensive Security Learning Path completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                  <span></span>
+                </div>
+                <div class="progress-meta">
+                  <span>50% completed</span>
+                  <span>In progress</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cert-card cert-extra spotlight" data-reveal style="--reveal-delay: 70ms">
+          <div class="cert-head">
+            <span class="cert-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <h3>Additional Training</h3>
+            <span class="cert-count" aria-hidden="true">05</span>
+          </div>
+          <ul class="extra-list">
+            <li class="extra-item">
+              <div>
+                <strong>Red Teaming, Bug Hunting and Penetration Testing</strong>
+                <span>Hossam Shady · Jun 2026</span>
+              </div>
+            </li>
+            <li class="extra-item">
+              <div>
+                <strong>Effective Threat Investigation</strong>
+                <span>Mostafa Yahia · Sep 2026</span>
+              </div>
+            </li>
+            <li class="extra-item">
+              <div>
+                <strong>Cybersecurity SOC Analyst Diploma</strong>
+                <span>AMIT Learning · Jan 2025</span>
+              </div>
+            </li>
+            <li class="extra-item">
+              <div>
+                <strong>Introduction to Cybersecurity</strong>
+                <span>Cisco Networking Academy</span>
+              </div>
+            </li>
+            <li class="extra-item">
+              <div>
+                <strong>Full-Stack Web Development Diploma (React &amp; Laravel)</strong>
+                <span>Instant · Feb 2025</span>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ================= CONTACT ================= -->
+  <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-card" data-reveal>
+        <p class="section-kicker"><b>06</b> Contact</p>
+        <h2 class="contact-title" id="contact-title">Let's Connect and <span class="grad">Secure What Matters.</span></h2>
+        <p class="contact-lede">
+          I'm open to junior SOC analyst and security operations opportunities. Whether you're
+          hiring for a SOC role or want to exchange notes on detection engineering, I'd be glad to
+          hear from you.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary btn-lg btn-mail" href="mailto:abdelrahmanaliabas@gmail.com" aria-label="Email Abdelrahman Ali Abas">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <span>abdelrahmanaliabas@gmail.com</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="Abdelrahman_Ali_Abas_CV.pdf" download="Abdelrahman_Ali_Abas_CV.pdf" type="application/pdf">
+            Download CV <svg class="icon icon-dl" aria-hidden="true"><use href="#i-download"/></svg>
+          </a>
+        </div>
+
+        <div class="contact-links" aria-label="Contact details and profiles">
+          <a class="contact-link" href="mailto:abdelrahmanaliabas@gmail.com">
+            <span class="contact-link-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span class="contact-link-text">
+              <small>Email</small>
+              <strong>abdelrahmanaliabas@gmail.com</strong>
+            </span>
+          </a>
+          <a class="contact-link" href="https://linkedin.com/in/abdelrahman-ali-303a712a5" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in new tab)">
+            <span class="contact-link-icon"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+            <span class="contact-link-text">
+              <small>LinkedIn</small>
+              <strong>Let's connect</strong>
+            </span>
+          </a>
+          <a class="contact-link" href="https://github.com/3BS5030" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in new tab)">
+            <span class="contact-link-icon"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"/></svg></span>
+            <span class="contact-link-text">
+              <small>GitHub</small>
+              <strong>@3BS5030</strong>
+            </span>
+          </a>
+          <a class="contact-link" href="https://medium.com/@az1004315" target="_blank" rel="noopener noreferrer" aria-label="Medium profile (opens in new tab)">
+            <span class="contact-link-icon"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-medium"/></svg></span>
+            <span class="contact-link-text">
+              <small>Medium</small>
+              <strong>@az1004315</strong>
+            </span>
+          </a>
+          <div class="contact-link">
+            <span class="contact-link-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <span class="contact-link-text">
+              <small>Location</small>
+              <strong>Cairo, Egypt</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <p>Abdelrahman Ali Abas · Cairo, Egypt · December 2026</p>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">AA</span>
+      <span>© <span id="year">2026</span> <strong>Abdelrahman Ali Abas.</strong> All rights reserved.</span>
+    </div>
+    <p class="footer-note">Junior SOC Analyst · <span>Cairo, Egypt</span></p>
   </div>
 </footer>
 
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">
+  <svg class="icon" aria-hidden="true"><use href="#i-chevron-up"/></svg>
+</button>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var header = document.getElementById('site-header');
+  var navToggle = document.getElementById('nav-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
+  var themeToggle = document.getElementById('theme-toggle');
+  var metaTheme = document.getElementById('meta-theme-color');
+  var toTop = document.getElementById('to-top');
+  var yearEl = document.getElementById('year');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- theme ---------- */
+  function syncTheme() {
+    var isDark = root.dataset.theme !== 'light';
+    var label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.setAttribute('title', label);
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#060a0f' : '#f5f8f7');
+  }
+  themeToggle.addEventListener('click', function () {
+    var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('aa-theme', next); } catch (e) {}
+    syncTheme();
+  });
+  syncTheme();
+
+  /* ---------- mobile navigation ---------- */
+  function setMenu(open) {
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    mobileNav.hidden = !open;
+  }
+  navToggle.addEventListener('click', function () {
+    setMenu(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  mobileNav.addEventListener('click', function (event) {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !mobileNav.hidden) {
+      setMenu(false);
+      navToggle.focus();
+    }
+  });
+  document.addEventListener('click', function (event) {
+    if (!mobileNav.hidden && !event.target.closest('#mobile-nav') && !event.target.closest('#nav-toggle')) {
+      setMenu(false);
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1120 && !mobileNav.hidden) setMenu(false);
+  });
+
+  /* ---------- scrollspy, header state, back-to-top ---------- */
+  var sectionIds = ['home', 'about', 'projects', 'skills', 'experience', 'certifications', 'contact'];
+  var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link, .mobile-nav a.m-link'));
+  var ticking = false;
+
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    header.classList.toggle('is-scrolled', y > 8);
+    toTop.classList.toggle('is-visible', y > 640);
+
+    var currentId = sections.length ? sections[0].id : 'home';
+    var probe = y + 150;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= probe) currentId = sections[i].id;
+    }
+    if (y < 120) currentId = 'home';
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) currentId = 'contact';
+
+    navLinks.forEach(function (link) {
+      var isMatch = link.getAttribute('href') === '#' + currentId;
+      link.classList.toggle('is-active', isMatch);
+      if (isMatch) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------- pointer spotlight on cards ---------- */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
+    document.querySelectorAll('.spotlight').forEach(function (el) {
+      el.addEventListener('pointermove', function (event) {
+        var rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
+        el.style.setProperty('--my', (event.clientY - rect.top) + 'px');
+      }, { passive: true });
+    });
+  }
+
+  /* ---------- footer year ---------- */
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
 </body>
 </html>
