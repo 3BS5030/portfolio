@@ -211,11 +211,48 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 22px;
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow);
+}
+
+/* ---------- section images ----------
+   One optional image per section. Drop the figure straight under the section
+   heading; it takes the text measure, the card border and a caption line.
+   Wrap it in .media-row to sit an image beside text instead. */
+
+.media { margin: 0 0 30px; }
+
+.media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid var(--line-strong);
+}
+
+.media figcaption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.media.media--portrait { max-width: 380px; }
+
+.media-row {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.media-row .media { margin: 0; }
+
+@media (max-width: 720px) {
+  .media-row { grid-template-columns: 1fr; gap: 18px; }
+  .media.media--portrait { max-width: none; }
 }
 
 /* ---------- sections ---------- */
@@ -234,7 +271,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .about-text {
   margin: 0;
-  max-width: 62ch;
+  max-width: 68ch;
   font-size: 1.02rem;
   color: var(--text-soft);
 }
